@@ -1,11 +1,14 @@
 
 import 'package:project4/models/dto/Res/product_view_home.dart';
 import 'package:project4/services/api_base.dart';
+import 'package:project4/services/auth_service.dart';
 
 import '../models/product.dart';
 
-class ProductService {
+class ProductService  {
   final ApiBase api;
+   final auth = AuthService();
+  
    static final ProductService _instance = ProductService._internal(ApiBase());
   factory ProductService() => _instance;
 
@@ -24,7 +27,10 @@ class ProductService {
   // }
 
   Future<Map<String, dynamic>> fetchProductDetails(int id) async {
-    return await api.get("/products/$id");
+     final userId = await auth.userId ?? 0; 
+    return await api.get("/products/$id", params: {
+      'userId': userId.toString(),
+    });
   }
 
   // Fetch products với pagination

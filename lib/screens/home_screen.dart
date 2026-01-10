@@ -175,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
             activeIcon: Icon(Icons.home),
-            label: 'Trang chủ',
+            label: 'Home ',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.storefront_outlined),
@@ -185,12 +185,12 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications_outlined),
             activeIcon: Icon(Icons.notifications),
-            label: 'Thông báo',
+            label: 'Notification',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
             activeIcon: Icon(Icons.person),
-            label: 'Tôi',
+            label: 'Me',
           ),
         ],
       ),

@@ -25,7 +25,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Đăng ký thành công! Vui lòng đăng nhập'),
+          content: const Text('Registration successful! Please log in'),
           backgroundColor: Colors.green.shade400,
           behavior: SnackBarBehavior.floating,
         ),
@@ -34,7 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Đăng ký thất bại'),
+          content: const Text('Registration failed'),
           backgroundColor: Colors.red.shade400,
           behavior: SnackBarBehavior.floating,
         ),
@@ -71,7 +71,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   
                   // Tiêu đề
                   Text(
-                    'Đăng ký',
+                    'Register',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
@@ -80,7 +80,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Tạo tài khoản mới',
+                    'Create a new account',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Colors.grey[600],
                     ),
@@ -108,8 +108,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       fillColor: Colors.white,
                     ),
                     validator: (v) {
-                      if (v == null || v.isEmpty) return 'Vui lòng nhập email';
-                      if (!v.contains('@')) return 'Email không hợp lệ';
+                      if (v == null || v.isEmpty) return 'Please enter your email';
+                      if (!v.contains('@')) return 'Email is invalid';
                       return null;
                     },
                   ),
@@ -120,7 +120,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     controller: _password,
                     obscureText: _obscurePassword,
                     decoration: InputDecoration(
-                      labelText: 'Mật khẩu',
+                      labelText: 'Password',
                       prefixIcon: const Icon(Icons.lock_outlined),
                       suffixIcon: IconButton(
                         icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
@@ -139,8 +139,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       fillColor: Colors.white,
                     ),
                     validator: (v) {
-                      if (v == null || v.isEmpty) return 'Vui lòng nhập mật khẩu';
-                      if (v.length < 6) return 'Mật khẩu phải có ít nhất 6 ký tự';
+                      if (v == null || v.isEmpty) return 'Please enter your password';
+                      if (v.length < 6) return 'Password must be at least 6 characters';
                       return null;
                     },
                   ),
@@ -151,7 +151,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     controller: _confirmPassword,
                     obscureText: _obscureConfirmPassword,
                     decoration: InputDecoration(
-                      labelText: 'Xác nhận mật khẩu',
+                      labelText: 'Confirm Password',
                       prefixIcon: const Icon(Icons.lock_outlined),
                       suffixIcon: IconButton(
                         icon: Icon(_obscureConfirmPassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
@@ -170,8 +170,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       fillColor: Colors.white,
                     ),
                     validator: (v) {
-                      if (v == null || v.isEmpty) return 'Vui lòng xác nhận mật khẩu';
-                      if (v != _password.text) return 'Mật khẩu không khớp';
+                      if (v == null || v.isEmpty) return 'Please confirm your password';
+                      if (v != _password.text) return 'Passwords do not match';
                       return null;
                     },
                   ),
@@ -196,7 +196,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                             )
                           : const Text(
-                              'Đăng ký',
+                              'Register',
                               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                             ),
                     ),
@@ -207,11 +207,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('Đã có tài khoản? ', style: TextStyle(color: Colors.grey[700])),
+                      Text('Already have an account? ', style: TextStyle(color: Colors.grey[700])),
                       TextButton(
                         onPressed: () => Navigator.of(context).pop(),
                         child: Text(
-                          'Đăng nhập',
+                          'Login',
                           style: TextStyle(
                             color: Theme.of(context).primaryColor,
                             fontWeight: FontWeight.w600,

@@ -22,7 +22,7 @@ class _ProfileTabState extends State<ProfileTab> {
   final AccountService _accountService = AccountService();
   bool _isLoggedIn = false;
 
-  String _userName = 'Tên người dùng';
+  String _userName = 'Username';
 
   @override
   void initState() {
@@ -57,7 +57,7 @@ class _ProfileTabState extends State<ProfileTab> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Đăng nhập thành công!')));
+        ).showSnackBar(const SnackBar(content: Text('Login successful!')));
       }
       return true;
     }
@@ -78,7 +78,7 @@ class _ProfileTabState extends State<ProfileTab> {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Tôi'),
+        title: const Text('My Profile'),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
@@ -130,7 +130,7 @@ class _ProfileTabState extends State<ProfileTab> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          _isLoggedIn ? _userName : 'Đăng nhập / Đăng ký',
+                          _isLoggedIn ? _userName : 'Login / Register',
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -139,8 +139,8 @@ class _ProfileTabState extends State<ProfileTab> {
                         const SizedBox(height: 4),
                         Text(
                           _isLoggedIn
-                              ? 'Chỉnh sửa hồ sơ'
-                              : 'Đăng nhập để trải nghiệm đầy đủ',
+                              ? 'Edit profile'
+                              : 'Login to experience fully',
                           style: const TextStyle(
                             color: Colors.grey,
                             fontSize: 13,
@@ -163,14 +163,14 @@ class _ProfileTabState extends State<ProfileTab> {
               children: [
                 ListTile(
                   title: const Text(
-                    'Đơn Mua',
+                    'My Orders',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: const [
                       Text(
-                        'Xem lịch sử mua hàng',
+                        'View purchase history',
                         style: TextStyle(color: Colors.grey, fontSize: 12),
                       ),
                       SizedBox(width: 4),
@@ -187,25 +187,25 @@ class _ProfileTabState extends State<ProfileTab> {
                     _buildOrderStatus(
                       context,
                       Icons.payment,
-                      'Chờ thanh toán',
+                      'Waiting for payment',
                       orderTab: 1,
                     ),
                     _buildOrderStatus(
                       context,
                       Icons.inventory_2_outlined,
-                      'Chờ lấy hàng',
+                      'Waiting for pickup',
                       orderTab: 2,
                     ),
                     _buildOrderStatus(
                       context,
                       Icons.local_shipping_outlined,
-                      'Đang giao',
+                      'In transit',
                       orderTab: 4,
                     ),
                     _buildOrderStatus(
                       context,
                       Icons.check_circle_outline,
-                      'Đã giao',
+                      'Delivered',
                       orderTab: 5,
                     ),
                   ],
@@ -231,7 +231,7 @@ class _ProfileTabState extends State<ProfileTab> {
                 _buildMenuItem(
                   context,
                   Icons.local_offer_outlined,
-                  'Kho Voucher',
+                  'My Voucher',
                   requireAuth: true,
                   onTap: () =>
                       _navigateWithAuth(context, const VoucherScreen()),
@@ -239,7 +239,7 @@ class _ProfileTabState extends State<ProfileTab> {
                 _buildMenuItem(
                   context,
                   Icons.favorite_outline,
-                  'Đã Thích',
+                  'Liked',
                   requireAuth: true,
                   onTap: () =>
                       _navigateWithAuth(context, const FavoritesScreen()),
@@ -247,7 +247,7 @@ class _ProfileTabState extends State<ProfileTab> {
                 _buildMenuItem(
                   context,
                   Icons.visibility_outlined,
-                  'Đã Xem Gần Đây',
+                  'Recently Viewed',
                   requireAuth: true,
                   onTap: () =>
                       _navigateWithAuth(context, const RecentlyViewedScreen()),
@@ -265,7 +265,7 @@ class _ProfileTabState extends State<ProfileTab> {
                 _buildMenuItem(
                   context,
                   Icons.help_outline,
-                  'Trung Tâm Hỗ Trợ',
+                  'Help Center',
                   requireAuth: false,
                   onTap: () {
                     Navigator.push(
@@ -279,13 +279,13 @@ class _ProfileTabState extends State<ProfileTab> {
                 _buildMenuItem(
                   context,
                   Icons.privacy_tip_outlined,
-                  'Chính Sách & Quy Định',
+                  'Policies & Regulations',
                   requireAuth: false,
                   onTap: () {
                     // TODO: Navigate to Policy screen
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Chính sách & Quy định (Coming soon)'),
+                        content: Text('Policies & Regulations (Coming soon)'),
                       ),
                     );
                   },
@@ -304,17 +304,17 @@ class _ProfileTabState extends State<ProfileTab> {
                   final confirm = await showDialog<bool>(
                     context: context,
                     builder: (context) => AlertDialog(
-                      title: const Text('Đăng xuất'),
-                      content: const Text('Bạn có chắc chắn muốn đăng xuất?'),
+                      title: const Text('Logout'),
+                      content: const Text('Are you sure you want to logout?'),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(context, false),
-                          child: const Text('Hủy'),
+                          child: const Text('Cancel'),
                         ),
                         TextButton(
                           onPressed: () => Navigator.pop(context, true),
                           child: const Text(
-                            'Đăng xuất',
+                            'Logout',
                             style: TextStyle(color: Colors.red),
                           ),
                         ),
@@ -326,12 +326,12 @@ class _ProfileTabState extends State<ProfileTab> {
                     await _authService.logout();
                     setState(() {
                       _isLoggedIn = false;
-                      _userName = 'Tên người dùng';
+                      _userName = 'userName';
                     });
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Đã đăng xuất thành công'),
+                          content: Text('Logged out successfully!'),
                         ),
                       );
                     }
@@ -343,7 +343,7 @@ class _ProfileTabState extends State<ProfileTab> {
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
                 child: const Text(
-                  'Đăng xuất',
+                  'Logout',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
@@ -433,7 +433,7 @@ class _ProfileTabState extends State<ProfileTab> {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: const Text(
-                'Đăng nhập',
+                'Login',
                 style: TextStyle(fontSize: 10, color: Color(0xFFEE4D2D)),
               ),
             ),

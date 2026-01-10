@@ -142,7 +142,7 @@ class _AddEditAddressDialogWithRealAPIState
           _selectedDistrictId == null ||
           _selectedWardCode == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Vui lòng chọn đầy đủ địa chỉ')),
+          const SnackBar(content: Text('Please select the full address')),
         );
         return;
       }
@@ -182,7 +182,7 @@ class _AddEditAddressDialogWithRealAPIState
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    widget.existingAddress == null ? 'Thêm địa chỉ mới' : 'Sửa địa chỉ',
+                    widget.existingAddress == null ? 'Add new address' : 'Edit address',
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   IconButton(
@@ -198,14 +198,14 @@ class _AddEditAddressDialogWithRealAPIState
                     TextFormField(
                       controller: _phoneController,
                       decoration: const InputDecoration(
-                        labelText: 'Số điện thoại',
+                        labelText: 'Phone number',
                         prefixIcon: Icon(Icons.phone),
                         border: OutlineInputBorder(),
                       ),
                       keyboardType: TextInputType.phone,
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Vui lòng nhập số điện thoại';
+                          return 'Please enter phone number';
                         }
                         return null;
                       },
@@ -214,15 +214,15 @@ class _AddEditAddressDialogWithRealAPIState
                     TextFormField(
                       controller: _streetController,
                       decoration: const InputDecoration(
-                        labelText: 'Địa chỉ chi tiết',
-                        hintText: 'VD: 123 Nguyễn Trãi, Tòa A',
+                        labelText: 'Street address',
+                        hintText: 'E.g., 123 Nguyen Trai, Building A',
                         prefixIcon: Icon(Icons.home),
                         border: OutlineInputBorder(),
                       ),
                       maxLines: 2,
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Vui lòng nhập địa chỉ chi tiết';
+                          return 'Please enter street address';
                         }
                         return null;
                       },
@@ -233,7 +233,7 @@ class _AddEditAddressDialogWithRealAPIState
                     DropdownButtonFormField<String>(
                       value: _selectedProvinceId,
                       decoration: const InputDecoration(
-                        labelText: 'Tỉnh/Thành phố',
+                        labelText: 'Province/City',
                         border: OutlineInputBorder(),
                       ),
                       items: _loadingProvinces
@@ -256,7 +256,7 @@ class _AddEditAddressDialogWithRealAPIState
                                 _loadDistricts(value);
                               }
                             },
-                      validator: (value) => value == null ? 'Vui lòng chọn Tỉnh/Thành phố' : null,
+                      validator: (value) => value == null ? 'Please select Province/City' : null,
                     ),
                     const SizedBox(height: 16),
                     
@@ -264,7 +264,7 @@ class _AddEditAddressDialogWithRealAPIState
                     DropdownButtonFormField<String>(
                       value: _selectedDistrictId,
                       decoration: const InputDecoration(
-                        labelText: 'Quận/Huyện',
+                        labelText: 'District',
                         border: OutlineInputBorder(),
                       ),
                       items: _loadingDistricts
@@ -287,7 +287,7 @@ class _AddEditAddressDialogWithRealAPIState
                                 _loadWards(value);
                               }
                             },
-                      validator: (value) => value == null ? 'Vui lòng chọn Quận/Huyện' : null,
+                      validator: (value) => value == null ? 'Please select District' : null,
                     ),
                     const SizedBox(height: 16),
                     
@@ -295,7 +295,7 @@ class _AddEditAddressDialogWithRealAPIState
                     DropdownButtonFormField<String>(
                       value: _selectedWardCode,
                       decoration: const InputDecoration(
-                        labelText: 'Phường/Xã',
+                        labelText: 'Ward/Village',
                         border: OutlineInputBorder(),
                       ),
                       items: _loadingWards
@@ -315,12 +315,12 @@ class _AddEditAddressDialogWithRealAPIState
                                     .firstWhere((w) => w['WardCode'] == value)['WardName'];
                               });
                             },
-                      validator: (value) => value == null ? 'Vui lòng chọn Phường/Xã' : null,
+                      validator: (value) => value == null ? 'Please select Ward/Village' : null,
                     ),
                     const SizedBox(height: 16),
                     
                     CheckboxListTile(
-                      title: const Text('Đặt làm địa chỉ mặc định'),
+                      title: const Text('Set as default address'),
                       value: _isDefault,
                       activeColor: const Color(0xFFEE4D2D),
                       onChanged: (value) {
@@ -340,7 +340,7 @@ class _AddEditAddressDialogWithRealAPIState
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
-                      child: const Text('Hủy'),
+                      child: const Text('Cancel'),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -352,7 +352,7 @@ class _AddEditAddressDialogWithRealAPIState
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
-                      child: const Text('Lưu'),
+                      child: const Text('Save Address'),
                     ),
                   ),
                 ],

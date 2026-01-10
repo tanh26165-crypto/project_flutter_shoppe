@@ -27,7 +27,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       if (resp.statusCode == 200) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Email khôi phục mật khẩu đã được gửi'),
+            content: const Text('Password recovery email has been sent'),
             backgroundColor: Colors.green.shade400,
             behavior: SnackBarBehavior.floating,
           ),
@@ -36,7 +36,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Không thể gửi email. Vui lòng thử lại'),
+            content: const Text('Cannot send email. Please try again.'),
             backgroundColor: Colors.red.shade400,
             behavior: SnackBarBehavior.floating,
           ),
@@ -45,7 +45,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Lỗi: $e'),
+          content: Text('Error: $e'),
           backgroundColor: Colors.red.shade400,
           behavior: SnackBarBehavior.floating,
         ),
@@ -84,7 +84,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   
                   // Tiêu đề
                   Text(
-                    'Quên mật khẩu',
+                    'Forgot Password',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
@@ -93,7 +93,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Nhập email để nhận liên kết khôi phục mật khẩu',
+                    'Enter your email to receive a password reset link',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Colors.grey[600],
                     ),
@@ -121,8 +121,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       fillColor: Colors.white,
                     ),
                     validator: (v) {
-                      if (v == null || v.isEmpty) return 'Vui lòng nhập email';
-                      if (!v.contains('@')) return 'Email không hợp lệ';
+                      if (v == null || v.isEmpty) return 'Please enter your email';
+                      if (!v.contains('@')) return 'Email is invalid';
                       return null;
                     },
                   ),
@@ -147,7 +147,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                               ),
                             )
                           : const Text(
-                              'Gửi yêu cầu',
+                              'Send Request',
                               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                             ),
                     ),
@@ -158,11 +158,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('Nhớ mật khẩu? ', style: TextStyle(color: Colors.grey[700])),
+                      Text('Remember password? ', style: TextStyle(color: Colors.grey[700])),
                       TextButton(
                         onPressed: () => Navigator.of(context).pop(),
                         child: Text(
-                          'Đăng nhập',
+                          'Login',
                           style: TextStyle(
                             color: Theme.of(context).primaryColor,
                             fontWeight: FontWeight.w600,

@@ -17,29 +17,31 @@ Future<Map<String, String>> _getAuthHeaders() async {
 
 
 Future<T> safeRequest<T>(
-  Future<dynamic> Function(Map<String, String> headers) request,
-) async {
+  Future<dynamic> Function(Map<String, String> headers) request, {
+  bool retried = false,
+}) async {
   try {
     final headers = await _getAuthHeaders();
     final res = await request(headers);
     return res as T;
   } on ApiException catch (e) {
-    if (e.statusCode == 401) {
-    final refreshed = await AuthService().tryRefreshToken();
+    if (e.statusCode == 401 && !retried) {
+      final refreshed = await AuthService().tryRefreshToken();
 
-    if (!refreshed) {
-      // ❌ refresh thất bại → logout
-      await AuthService().logout();
-      throw ApiException(
-        statusCode: 401,
-        message: 'Phiên đăng nhập đã hết hạn',
+      if (!refreshed) {
+        await AuthService().logout();
+        throw ApiException(
+          statusCode: 401,
+          message: 'The session has expired. Please log in again.',
+        );
+      }
+
+      return safeRequest(
+        request,
+        retried: true,
       );
     }
 
-    // ✅ refresh OK → retry request
-    final newHeaders = await _getAuthHeaders();
-    return await request(newHeaders);
-    }
     rethrow;
   }
 }

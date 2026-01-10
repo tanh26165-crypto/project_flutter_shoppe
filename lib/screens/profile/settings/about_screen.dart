@@ -9,7 +9,7 @@ class AboutScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Về Shopee'),
+        title: const Text('About Shoppee'),
       ),
       body: ListView(
         children: [
@@ -34,7 +34,7 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Phiên bản 2.125.00',
+                  'Version 2.125.00',
                   style: TextStyle(color: Colors.grey),
                 ),
               ],
@@ -45,11 +45,11 @@ class AboutScreen extends StatelessWidget {
             color: Colors.white,
             child: Column(
               children: [
-                _buildInfoItem('Nhà phát triển', 'Shopee Vietnam'),
-                _buildInfoItem('Kích thước', '85.2 MB'),
-                _buildInfoItem('Yêu cầu hệ điều hành', 'Android 5.0 trở lên'),
-                _buildInfoItem('Số lượt tải', '100 triệu+'),
-                _buildInfoItem('Đánh giá', '4.5 ⭐ (2.5M đánh giá)'),
+                _buildInfoItem('Developer', 'Shopee Vietnam'),
+                _buildInfoItem('Size', '85.2 MB'),
+                _buildInfoItem('Minimum OS', 'Android 5.0 and above'),
+                _buildInfoItem('Downloads', '100 million+'),
+                _buildInfoItem('Rating', '4.5 ⭐ (2.5M reviews)'),
               ],
             ),
           ),
@@ -59,16 +59,16 @@ class AboutScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  title: const Text('Kiểm tra cập nhật'),
+                  title: const Text('Check for updates'),
                   trailing: const Icon(Icons.chevron_right, color: Colors.grey),
                   onTap: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Bạn đang sử dụng phiên bản mới nhất')),
+                      const SnackBar(content: Text('You are using the latest version')),
                     );
                   },
                 ),
                 ListTile(
-                  title: const Text('Giấy phép mã nguồn mở'),
+                  title: const Text('Open Source Licenses'),
                   trailing: const Icon(Icons.chevron_right, color: Colors.grey),
                   onTap: () {},
                 ),
@@ -82,10 +82,10 @@ class AboutScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
-                Text('Về chúng tôi', style: TextStyle(fontWeight: FontWeight.bold)),
+                Text('About Us', style: TextStyle(fontWeight: FontWeight.bold)),
                 SizedBox(height: 8),
                 Text(
-                  'Shopee là nền tảng thương mại điện tử hàng đầu Đông Nam Á và Đài Loan. Ra mắt vào năm 2015, Shopee đã trở thành nền tảng mua sắm trực tuyến được yêu thích nhất tại nhiều thị trường.',
+                  'Shopee is a leading e-commerce platform in Southeast Asia and Taiwan. Launched in 2015, Shopee has become the most popular online shopping platform in many markets.',
                   style: TextStyle(fontSize: 14, height: 1.6),
                 ),
               ],

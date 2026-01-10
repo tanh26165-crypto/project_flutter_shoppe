@@ -134,107 +134,105 @@ Future<dynamic> post(
   Map<String, String>? params,
   dynamic body,
   Map<String, String>? headers,
-  List<http.MultipartFile>? files, // Add support for file uploads
+  List<http.MultipartFile>? files,
 }) async {
   try {
-    final uri = Uri.parse('$baseUrl$path').replace(queryParameters: params);
+    final uri = Uri.parse('$baseUrl$path')
+        .replace(queryParameters: params);
 
+    // ===================== MULTIPART =====================
     if (files != null && files.isNotEmpty) {
-      // Multipart request handling
-      final request = http.MultipartRequest('POST', uri)
-        ..headers.addAll({
-          "Authorization": headers?["Authorization"] ?? "",
-          ...headers ?? {},
-        });
+      final request = http.MultipartRequest('POST', uri);
 
-      if (body != null) {
-        body.forEach((key, value) => request.fields[key] = value.toString());
+      // Headers
+      if (headers != null && headers.isNotEmpty) {
+        request.headers.addAll(headers);
       }
 
-      // Attach files to request
+      // Fields
+      if (body is Map<String, dynamic>) {
+        body.forEach((key, value) {
+          request.fields[key] = value?.toString() ?? '';
+        });
+      }
+
+      // Files
       request.files.addAll(files);
 
       print('[API] POST Multipart $path');
       print('[API] URL: $uri');
       print('[API] Headers: ${request.headers}');
       print('[API] Fields: ${request.fields}');
-      print('[API] Files: ${request.files.length} files attached');
+      print('[API] Files: ${request.files.length}');
 
       final streamedResponse = await request.send();
-      final response = await http.Response.fromStream(streamedResponse);
+      final response =
+          await http.Response.fromStream(streamedResponse);
+
       final decoded = utf8.decode(response.bodyBytes);
 
-      print('[API] Response Status: ${response.statusCode}');
-      print('[API] Response Headers: ${response.headers}');
-      print('[API] Response Body: ${decoded.length > 200 ? decoded.substring(0, 200) : decoded}');
+      print('[API] Status: ${response.statusCode}');
+      print('[API] Body: ${decoded.length > 200 ? decoded.substring(0, 200) : decoded}');
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        return json.decode(decoded);
+        try {
+          return json.decode(decoded);
+        } catch (_) {
+          return decoded;
+        }
       }
 
-      // Handle errors
-      String errorMessage = 'Lỗi';
-      try {
-        final errorJson = json.decode(decoded);
-        errorMessage = errorJson['message'] ?? 'Lỗi tải dữ liệu từ $path';
-      } catch (_) {
-        errorMessage = decoded.length > 100 ? decoded.substring(0, 100) : decoded;
-      }
-
-      throw ApiException(statusCode: response.statusCode, message: errorMessage);
-    } else {
-      // Default JSON request handling
-      final requestHeaders = {
-        "Content-Type": "application/json; charset=utf-8",
-        ...?headers,
-      };
-
-      print('[API] POST $path');
-      print('[API] URL: $uri');
-      print('[API] Headers: $requestHeaders');
-      if (body != null) {
-        print('[API] Body: ${json.encode(body)}');
-      }
-
-      final resp = await http
-          .post(
-            uri,
-            headers: requestHeaders,
-            body: body != null ? json.encode(body) : null,
-          )
-          .timeout(
-            const Duration(seconds: 30),
-            onTimeout: () => throw Exception('Request timeout after 30 seconds'),
-          );
-
-      final decoded = utf8.decode(resp.bodyBytes);
-
-      print('[API] Response Status: ${resp.statusCode}');
-      print('[API] Response Headers: ${resp.headers}');
-      print('[API] Response Body: ${decoded.length > 200 ? decoded.substring(0, 200) : decoded}');
-
-      if (resp.statusCode == 200 || resp.statusCode == 201) {
-        return json.decode(decoded);
-      }
-
-      // Handle errors
-      String errorMessage = 'Error occurred';
-      try {
-        final errorJson = json.decode(decoded);
-        errorMessage = errorJson['message'] ?? 'Error in $path';
-      } catch (_) {
-        errorMessage = decoded.length > 100 ? decoded.substring(0, 100) : decoded;
-      }
-
-      throw ApiException(statusCode: resp.statusCode, message: errorMessage);
+      throw _buildApiException(response.statusCode, decoded, path);
     }
-  } on http.ClientException catch (e) {
-    print('[API ERROR] POST $path - Network Error: $e');
+
+    // ===================== JSON =====================
+    final requestHeaders = {
+      'Content-Type': 'application/json; charset=utf-8',
+      ...?headers,
+    };
+
+    print('[API] POST $path');
+    print('[API] URL: $uri');
+    print('[API] Headers: $requestHeaders');
+    if (body != null) {
+      print('[API] Body: ${json.encode(body)}');
+    }
+
+    final resp = await http
+        .post(
+          uri,
+          headers: requestHeaders,
+          body: body != null ? json.encode(body) : null,
+        )
+        .timeout(
+          const Duration(seconds: 30),
+          onTimeout: () =>
+              throw Exception('Request timeout after 30 seconds'),
+        );
+
+    final decoded = utf8.decode(resp.bodyBytes);
+
+    print('[API] Status: ${resp.statusCode}');
+    print('[API] Body: ${decoded.length > 200 ? decoded.substring(0, 200) : decoded}');
+
+    if (resp.statusCode == 200 || resp.statusCode == 201) {
+      return json.decode(decoded);
+    }
+
+    throw _buildApiException(resp.statusCode, decoded, path);
+  }
+
+  // ===================== NETWORK =====================
+  on http.ClientException catch (e) {
+    print('[API ERROR] Network: $e');
     throw Exception(
-      'Network Error: ${e.message}. Please check if the backend is running at $baseUrl',
+      'Network error. Please check if backend is running at $baseUrl',
     );
-  } catch (e) {
-    print('[API ERROR] POST $path: $e');
+  }
+
+  // ===================== OTHER =====================
+  catch (e) {
+    print('[API ERROR] $path: $e');
     rethrow;
   }
 }
@@ -310,10 +308,39 @@ Future<dynamic> post(
     if (response.statusCode >= 400) {
   throw ApiException(
     statusCode: response.statusCode,
-    message: data['message'] ?? 'Upload thất bại',
+    message: data['message'] ?? 'Upload failed',
   );
 }
 
     return data;
   }
+
+  ApiException _buildApiException(
+  int statusCode,
+  String decodedBody,
+  String path,
+) {
+  String message = 'Error occurred';
+
+  try {
+    final jsonBody = json.decode(decodedBody);
+
+    if (jsonBody['errors'] is List) {
+      message = (jsonBody['errors'] as List).join('\n');
+    } else if (jsonBody['message'] != null) {
+      message = jsonBody['message'];
+    } else {
+      message = 'Error in $path';
+    }
+  } catch (_) {
+    message = decodedBody.length > 150
+        ? decodedBody.substring(0, 150)
+        : decodedBody;
+  }
+
+  return ApiException(
+    statusCode: statusCode,
+    message: message,
+  );
+}
 }

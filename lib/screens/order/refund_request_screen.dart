@@ -39,12 +39,12 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
   String? _errorMessage;
 
   final List<String> _refundReasons = [
-    'Sản phẩm không đúng mô tả',
-    'Sản phẩm bị lỗi/hư hỏng',
-    'Sản phẩm thiếu phụ kiện',
-    'Nhận được sản phẩm sai',
-    'Chất lượng sản phẩm kém',
-    'Khác (ghi rõ lý do)',
+    'The product does not match the description',
+    'The product is damaged/broken',
+    'The product is missing accessories',
+    'Received the wrong product',
+    'Poor product quality',
+    'Other (please specify reason)',
   ];
 
   String? _selectedReason;
@@ -73,14 +73,14 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
 
         if (pickedFiles.length + _images.length > 5) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Chỉ được chọn tối đa 5 ảnh')),
+            const SnackBar(content: Text('You can select up to 5 photos')),
           );
         }
       }
     } catch (e) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Lỗi chọn ảnh: $e')));
+      ).showSnackBar(SnackBar(content: Text('Image selection error: $e')));
     }
   }
 
@@ -88,7 +88,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
     if (_images.length >= 5) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Đã đạt giới hạn 5 ảnh')));
+      ).showSnackBar(const SnackBar(content: Text('You have reached the limit of 5 photos')));
       return;
     }
 
@@ -103,7 +103,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
     } catch (e) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Lỗi chụp ảnh: $e')));
+      ).showSnackBar(SnackBar(content: Text('Error taking picture: $e')));
     }
   }
 
@@ -119,13 +119,13 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
     // Check if any item is selected
     final hasSelectedItem = _selectedItems.values.any((selected) => selected);
     if (!hasSelectedItem) {
-      setState(() => _errorMessage = 'Vui lòng chọn ít nhất 1 sản phẩm');
+      setState(() => _errorMessage = 'Please select at least 1 product');
       return false;
     }
 
     // Check reason
     if (_selectedReason == null || _selectedReason!.isEmpty) {
-      setState(() => _errorMessage = 'Vui lòng chọn lý do hoàn tiền');
+      setState(() => _errorMessage = 'Please select a refund reason');
       return false;
     }
     for (var item in widget.orderItems) {
@@ -133,7 +133,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
         final qty = _refundQuantities[item.orderItemId] ?? 0;
         if (qty <= 0 || qty > item.quantity) {
           setState(() => _errorMessage =
-              'Số lượng hoàn tiền không hợp lệ cho ${item.productVariantName}');
+              'Invalid refund quantity for ${item.productVariantName}');
           return false;
         }
       }
@@ -142,14 +142,14 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
     // Check custom reason
     if (_selectedReason == _refundReasons.last &&
         _reasonController.text.trim().isEmpty) {
-      setState(() => _errorMessage = 'Vui lòng nhập lý do chi tiết');
+      setState(() => _errorMessage = 'Please enter a detailed reason');
       return false;
     }
 
     // Check images
     if (_images.isEmpty) {
       setState(
-        () => _errorMessage = 'Vui lòng tải lên ít nhất 1 hình ảnh minh chứng',
+        () => _errorMessage = 'Please upload at least 1 evidence image',
       );
       return false;
     }
@@ -204,11 +204,11 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
       setState(() => _loading = false);
       var success = result['success'] as bool;
       if (!success) {
-        throw Exception(result['message'] ?? 'Gửi yêu cầu hoàn tiền thất bại');
+        throw Exception(result['message'] ?? 'Failed to submit refund request');
       }
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Đã gửi yêu cầu hoàn tiền thành công')),
+          const SnackBar(content: Text('Successfully submitted refund request')),
         );
         Navigator.pop(context, true);
       }
@@ -303,7 +303,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Đơn hàng',
+                      'Order',
                       style: TextStyle(fontSize: 12, color: Colors.grey),
                     ),
                     const SizedBox(height: 4),
@@ -332,7 +332,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                 SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Vui lòng chọn sản phẩm muốn hoàn tiền và cung cấp đầy đủ thông tin',
+                    'Please select the products you want to return and provide all necessary information',
                     style: TextStyle(fontSize: 12, color: Color(0xFFEE4D2D)),
                   ),
                 ),
@@ -353,7 +353,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
           const Padding(
             padding: EdgeInsets.all(16),
             child: Text(
-              'Chọn sản phẩm hoàn tiền',
+              'Select products to refund',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
             ),
           ),
@@ -442,7 +442,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
           Row(
             children: const [
               Text(
-                'Lý do hoàn tiền',
+                'Refund reason',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
               ),
               SizedBox(width: 4),
@@ -475,7 +475,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
               maxLines: 4,
               maxLength: 500,
               decoration: InputDecoration(
-                hintText: 'Nhập lý do chi tiết...',
+                hintText: 'Enter detailed reason...',
                 hintStyle: TextStyle(color: Colors.grey.shade400),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -518,7 +518,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
           Row(
             children: const [
               Text(
-                'Hình ảnh minh chứng',
+                'Evidence images',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
               ),
               SizedBox(width: 4),
@@ -527,7 +527,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Tải lên 1-5 hình ảnh chứng minh vấn đề sản phẩm',
+            'Upload 1-5 images to prove the product issue',
             style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
           ),
           const SizedBox(height: 12),
@@ -586,7 +586,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                           children: [
                             ListTile(
                               leading: const Icon(Icons.photo_library),
-                              title: const Text('Chọn từ thư viện'),
+                              title: const Text('Select from library'),
                               onTap: () {
                                 Navigator.pop(context);
                                 _pickImages();
@@ -594,7 +594,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                             ),
                             ListTile(
                               leading: const Icon(Icons.camera_alt),
-                              title: const Text('Chụp ảnh'),
+                              title: const Text('Take a photo'),
                               onTap: () {
                                 Navigator.pop(context);
                                 _takePicture();
@@ -657,7 +657,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Tổng tiền hoàn lại',
+            'Total refund amount',
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
           ),
           const SizedBox(height: 12),
@@ -665,7 +665,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Sản phẩm đã chọn ($selectedCount)',
+                'Selected products ($selectedCount)',
                 style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
               ),
               Text(
@@ -691,7 +691,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Số tiền sẽ được hoàn lại vào tài khoản trong 5-7 ngày làm việc',
+                    'The refund amount will be credited to your account within 5-7 business days',
                     style: TextStyle(fontSize: 11, color: Colors.blue.shade700),
                   ),
                 ),
@@ -738,7 +738,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                   ),
                 )
               : const Text(
-                  'Gửi yêu cầu hoàn tiền',
+                  'Submit a refund request',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
         ),

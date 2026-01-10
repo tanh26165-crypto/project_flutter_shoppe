@@ -37,7 +37,7 @@ class _MallTab extends State<MallTab>  {
             child: const Center(child: Text('Banner Mall', style: TextStyle(fontSize: 18))),
           ),
           const SizedBox(height: 16),
-          const Text('Thương Hiệu Chính Hãng', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          const Text('Official Brands', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           GridView.count(
             shrinkWrap: true,

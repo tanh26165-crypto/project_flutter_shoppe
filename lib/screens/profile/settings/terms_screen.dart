@@ -9,48 +9,48 @@ class TermsScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Điều khoản dịch vụ'),
+        title: const Text('Terms of Service'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const Text(
-            'Điều Khoản Sử Dụng Dịch Vụ',
+            'Terms of Service',
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
-            'Có hiệu lực từ: ${DateTime.now().day}/${DateTime.now().month}/${DateTime.now().year}',
+            'Effective from: ${DateTime.now().day}/${DateTime.now().month}/${DateTime.now().year}',
             style: const TextStyle(color: Colors.grey, fontSize: 12),
           ),
           const SizedBox(height: 24),
           _buildSection(
-            '1. Chấp nhận điều khoản',
-            'Bằng việc truy cập và sử dụng ứng dụng này, bạn đồng ý tuân thủ các điều khoản và điều kiện sử dụng được quy định dưới đây.',
+            '1. Accepting Terms',
+            'By accessing and using this application, you agree to comply with the terms and conditions of use set forth below.',
           ),
           _buildSection(
-            '2. Tài khoản người dùng',
-            'Bạn chịu trách nhiệm duy trì tính bảo mật của tài khoản và mật khẩu của mình. Bạn đồng ý chịu trách nhiệm cho tất cả các hoạt động diễn ra dưới tài khoản của bạn.',
+            '2. User Accounts',
+            'You are responsible for maintaining the security of your account and password. You agree to be responsible for all activities that occur under your account.',
           ),
           _buildSection(
-            '3. Quy định mua bán',
-            '• Người mua cam kết thanh toán đầy đủ cho đơn hàng\n• Người bán cam kết giao hàng đúng mô tả\n• Mọi tranh chấp sẽ được giải quyết theo chính sách của Shopee\n• Shopee có quyền hủy đơn hàng vi phạm quy định',
+            '3. User Obligations',
+            '• Buyers commit to paying the full amount for orders\n• Sellers commit to delivering products as described\n• All disputes will be resolved according to Shopee\'s policies\n• Shopee has the right to cancel orders that violate regulations',
           ),
           _buildSection(
-            '4. Nội dung người dùng',
-            'Bạn chịu trách nhiệm về nội dung bạn đăng tải lên nền tảng. Nội dung không được vi phạm pháp luật, xúc phạm, hoặc vi phạm quyền của người khác.',
+            '4. User Content',
+            'You are responsible for the content you upload to the platform. Content must not violate laws, be offensive, or infringe upon others\' rights.',
           ),
           _buildSection(
-            '5. Chính sách hoàn trả',
-            'Sản phẩm có thể được hoàn trả trong vòng 7 ngày nếu:\n• Sản phẩm bị lỗi do nhà sản xuất\n• Sản phẩm không đúng mô tả\n• Sản phẩm bị hư hỏng trong quá trình vận chuyển',
+            '5. Return Policy',
+            'Products can be returned within 7 days if:\n• Product has manufacturing defects\n• Product does not match description\n• Product is damaged during shipping',
           ),
           _buildSection(
-            '6. Miễn trừ trách nhiệm',
-            'Shopee không chịu trách nhiệm về:\n• Chất lượng sản phẩm của người bán\n• Tranh chấp giữa người mua và người bán\n• Thiệt hại gián tiếp do sử dụng dịch vụ',
+            '6. Limitation of Liability',
+            'Shopee is not liable for:\n• Product quality of sellers\n• Disputes between buyers and sellers\n• Indirect damages from using the service',
           ),
           _buildSection(
-            '7. Thay đổi điều khoản',
-            'Chúng tôi có quyền thay đổi các điều khoản này bất kỳ lúc nào. Những thay đổi sẽ có hiệu lực ngay khi được đăng tải trên ứng dụng.',
+            '7. Changes to Terms',
+            'We reserve the right to change these terms at any time. Changes will take effect immediately upon being posted on the application.',
           ),
         ],
       ),

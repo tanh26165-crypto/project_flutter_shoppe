@@ -11,7 +11,7 @@ class HelpCenterScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Trung Tâm Hỗ Trợ'),
+        title: const Text('Support Center'),
       ),
       body: ListView(
         children: [
@@ -21,7 +21,7 @@ class HelpCenterScreen extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: TextField(
               decoration: InputDecoration(
-                hintText: 'Tìm kiếm câu hỏi...',
+                hintText: 'Search questions...',
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -38,12 +38,12 @@ class HelpCenterScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Câu hỏi thường gặp', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                const Text('Frequently Asked Questions', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 const SizedBox(height: 12),
-                _buildFAQItem('Làm thế nào để đặt hàng?'),
-                _buildFAQItem('Chính sách đổi trả như thế nào?'),
-                _buildFAQItem('Tôi có thể theo dõi đơn hàng ở đâu?'),
-                _buildFAQItem('Làm sao để liên hệ với người bán?'),
+                _buildFAQItem('How to place an order?'),
+                _buildFAQItem('What is the return policy?'),
+                _buildFAQItem('Where can I track my order?'),
+                _buildFAQItem('How to contact the seller?'),
                 _buildFAQItem('Các phương thức thanh toán?'),
               ],
             ),
@@ -54,7 +54,7 @@ class HelpCenterScreen extends StatelessWidget {
             color: Colors.white,
             child: Column(
               children: [
-                _buildContactItem(Icons.chat_bubble_outline, 'Chat với CSKH', 'Trực tuyến'),
+                _buildContactItem(Icons.chat_bubble_outline, 'Chat with Support', 'Online'),
                 _buildContactItem(Icons.phone_outlined, 'Hotline', '1900 xxxx'),
                 _buildContactItem(Icons.email_outlined, 'Email', 'support@shopee.vn'),
               ],

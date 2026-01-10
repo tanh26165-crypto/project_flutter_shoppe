@@ -100,6 +100,7 @@ class AuthService {
       await _logoutApi({
         'deviceId': dId,
         'refreshToken': refreshToken,
+        'userId': await userId ?? 0,
       });
     }
 

@@ -9,11 +9,11 @@ class RecentlyViewedScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Đã Xem Gần Đây'),
+        title: const Text('Recently Viewed'),
         actions: [
           TextButton(
             onPressed: () {},
-            child: const Text('Xóa tất cả', style: TextStyle(color: Colors.white)),
+            child: const Text('Clear all', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -41,11 +41,11 @@ class RecentlyViewedScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Sản phẩm đã xem ${index + 1}', maxLines: 2, overflow: TextOverflow.ellipsis),
+                      Text('Recently viewed product ${index + 1}', maxLines: 2, overflow: TextOverflow.ellipsis),
                       const SizedBox(height: 8),
                       const Text('₫299.000', style: TextStyle(color: Color(0xFFEE4D2D), fontWeight: FontWeight.bold, fontSize: 16)),
                       const SizedBox(height: 4),
-                      Text('Xem ${index + 1} giờ trước', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                      Text('Viewed ${index + 1} hours ago', style: const TextStyle(color: Colors.grey, fontSize: 12)),
                     ],
                   ),
                 ),

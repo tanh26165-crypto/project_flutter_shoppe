@@ -4,6 +4,7 @@ import 'package:project4/models/product.dart';
 import 'package:project4/screens/cart_screen.dart';
 import 'package:project4/screens/chat_screen.dart';
 import 'package:project4/screens/product_detail.dart';
+import 'package:project4/screens/search_screen.dart';
 import 'package:project4/services/product_service.dart';
 import 'package:project4/widgets/product_card.dart';
 
@@ -18,7 +19,6 @@ class _HomeTab extends State<HomeTab> {
   final ProductService _productService = ProductService();
   final ScrollController _scrollController = ScrollController();
   
-  String _query = '';
   List<ProductViewHome> _products = [];
   int _currentPage = 1;
   int _totalPages = 1;
@@ -63,7 +63,6 @@ class _HomeTab extends State<HomeTab> {
     try {
       final result = await _productService.fetchProductsWithPagination(
         page: _currentPage,
-        // query: _query,
       );
 
       setState(() {
@@ -92,7 +91,6 @@ class _HomeTab extends State<HomeTab> {
     try {
       final result = await _productService.fetchProductsWithPagination(
         page: _currentPage + 1,
-        // query: _query,
       );
 
       setState(() {
@@ -109,24 +107,12 @@ class _HomeTab extends State<HomeTab> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Lỗi tải thêm: $e'),
+            content: Text('Error loading more: $e'),
             backgroundColor: Colors.red[700],
           ),
         );
       }
     }
-  }
-
-  void _onSearchChanged(String value) {
-    setState(() {
-      _query = value;
-    });
-    // Debounce search
-    Future.delayed(const Duration(milliseconds: 500), () {
-      if (_query == value && mounted) {
-        _loadProducts(refresh: true);
-      }
-    });
   }
 
   void _openCart() {
@@ -138,6 +124,12 @@ class _HomeTab extends State<HomeTab> {
   void _openChat() {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => const ChatScreen()),
+    );
+  }
+
+  void _openSearch() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const SearchScreen()),
     );
   }
 
@@ -156,41 +148,41 @@ class _HomeTab extends State<HomeTab> {
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
         elevation: 0,
-        title: TextField(
-          onChanged: _onSearchChanged,
-          style: const TextStyle(fontSize: 14),
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: Colors.white,
-            hintText: 'Tìm kiếm sản phẩm...',
-            hintStyle: const TextStyle(fontSize: 14, color: Colors.grey),
-            prefixIcon: const Icon(Icons.search, color: Color(0xFFEE4D2D)),
-            suffixIcon: _query.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear, color: Colors.grey, size: 20),
-                    onPressed: () {
-                      setState(() => _query = '');
-                      _loadProducts(refresh: true);
-                    },
-                  )
-                : null,
-            border: OutlineInputBorder(
+        title: GestureDetector(
+          onTap: _openSearch,
+          child: Container(
+            height: 40,
+            decoration: BoxDecoration(
+              color: Colors.white,
               borderRadius: BorderRadius.circular(4),
-              borderSide: BorderSide.none,
             ),
-            contentPadding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: const [
+                Icon(Icons.search, color: Color(0xFFEE4D2D), size: 22),
+                SizedBox(width: 8),
+                Text(
+                  'Search products...',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         actions: [
           IconButton(
             onPressed: _openChat,
             icon: const Icon(Icons.chat_bubble_outline, color: Colors.white),
-            tooltip: 'Chat hỗ trợ',
+            tooltip: 'Support chat',
           ),
           IconButton(
             onPressed: _openCart,
             icon: const Icon(Icons.shopping_cart_outlined, color: Colors.white),
-            tooltip: 'Giỏ hàng',
+            tooltip: 'Cart',
           ),
           const SizedBox(width: 4),
         ],
@@ -244,7 +236,7 @@ class _HomeTab extends State<HomeTab> {
                                 Icon(Icons.flash_on, color: Colors.white, size: 40),
                                 SizedBox(height: 8),
                                 Text(
-                                  '🎉 FLASH SALE HÔM NAY 🎉',
+                                  '🎉 FLASH SALE TODAY 🎉',
                                   style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
@@ -254,7 +246,7 @@ class _HomeTab extends State<HomeTab> {
                                 ),
                                 SizedBox(height: 4),
                                 Text(
-                                  'Giảm giá đến 50%',
+                                  'Up to 50% off on selected items!',
                                   style: TextStyle(
                                     fontSize: 14,
                                     color: Colors.white,
@@ -276,10 +268,10 @@ class _HomeTab extends State<HomeTab> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          _buildCategory(Icons.local_shipping, 'Miễn Phí\nShip'),
-                          _buildCategory(Icons.discount, 'Voucher\nSốc'),
+                          _buildCategory(Icons.local_shipping, 'Free\nShipping'),
+                          _buildCategory(Icons.discount, 'Voucher\nSales'),
                           _buildCategory(Icons.flash_on, 'Flash\nSale'),
-                          _buildCategory(Icons.card_giftcard, 'Quà\nTặng'),
+                          _buildCategory(Icons.card_giftcard, 'Gift\nPresent'),
                         ],
                       ),
                     ),
@@ -297,7 +289,7 @@ class _HomeTab extends State<HomeTab> {
                           const Icon(Icons.whatshot, color: Color(0xFFEE4D2D), size: 24),
                           const SizedBox(width: 8),
                           const Text(
-                            'GỢI Ý HÔM NAY',
+                            "Today's Suggestion",
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -313,7 +305,7 @@ class _HomeTab extends State<HomeTab> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Text(
-                                '$_totalRows sản phẩm',
+                                '$_totalRows products',
                                 style: const TextStyle(
                                   fontSize: 12,
                                   color: Color(0xFFEE4D2D),
@@ -340,25 +332,13 @@ class _HomeTab extends State<HomeTab> {
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  _query.isEmpty
-                                      ? 'Không có sản phẩm nào'
-                                      : 'Không tìm thấy sản phẩm',
+                                  'No products found',
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Colors.grey[600],
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
-                                if (_query.isNotEmpty) ...[
-                                  const SizedBox(height: 8),
-                                  Text(
-                                    'Thử tìm kiếm với từ khóa khác',
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: Colors.grey[500],
-                                    ),
-                                  ),
-                                ],
                               ],
                             ),
                           ),
@@ -379,7 +359,7 @@ class _HomeTab extends State<HomeTab> {
                                   product: product,
                                   onTap: () => _navigateToProductDetail(product.id),
                                   onAddToCart: product.isFlashSale
-                                      ? null // Tắt nút thêm giỏ hàng nếu là Flash Sale
+                                      ? null
                                       : () => _navigateToProductDetail(product.id),
                                 );
                               },
@@ -416,33 +396,6 @@ class _HomeTab extends State<HomeTab> {
                       ),
                     ),
 
-                  // Thông báo hết sản phẩm
-                  // if (_products.isNotEmpty && _currentPage >= _totalPages && !_isLoading)
-                  //   SliverToBoxAdapter(
-                  //     child: Padding(
-                  //       padding: const EdgeInsets.symmetric(vertical: 20),
-                  //       child: Center(
-                  //         child: Column(
-                  //           children: [
-                  //             Icon(
-                  //               Icons.check_circle_outline,
-                  //               color: Colors.grey[400],
-                  //               size: 32,
-                  //             ),
-                  //             const SizedBox(height: 8),
-                  //             Text(
-                  //               'Đã hiển thị tất cả $_totalRows sản phẩm',
-                  //               style: TextStyle(
-                  //                 color: Colors.grey[600],
-                  //                 fontSize: 14,
-                  //               ),
-                  //             ),
-                  //           ],
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-
                   // Padding bottom
                   const SliverToBoxAdapter(
                     child: SizedBox(height: 16),
@@ -467,7 +420,7 @@ class _HomeTab extends State<HomeTab> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Đã có lỗi xảy ra',
+              'An error occurred',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
@@ -498,7 +451,7 @@ class _HomeTab extends State<HomeTab> {
               ),
               icon: const Icon(Icons.refresh),
               label: const Text(
-                'Thử lại',
+                'Try again',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
               ),
             ),
@@ -511,10 +464,9 @@ class _HomeTab extends State<HomeTab> {
   Widget _buildCategory(IconData icon, String label) {
     return GestureDetector(
       onTap: () {
-        // TODO: Navigate to category
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Chức năng $label đang phát triển'),
+            content: Text('Feature $label is under development'),
             duration: const Duration(seconds: 1),
           ),
         );

@@ -16,7 +16,7 @@ class _NotificationsTab extends  State<NotificationsTab> {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Thông Báo'),
+        title: const Text('Notifications'),
       ),
       body: ListView.separated(
         padding: const EdgeInsets.all(8),
@@ -30,9 +30,9 @@ class _NotificationsTab extends  State<NotificationsTab> {
                 backgroundColor: Colors.orange.shade100,
                 child: const Icon(Icons.notifications, color: Color(0xFFEE4D2D)),
               ),
-              title: Text('Thông báo ${index + 1}'),
-              subtitle: const Text('Mô tả thông báo...'),
-              trailing: const Text('2h trước', style: TextStyle(fontSize: 12, color: Colors.grey)),
+              title: Text('Notification ${index + 1}'),
+              subtitle: const Text('Notification description...'),
+              trailing: const Text('2h ago', style: TextStyle(fontSize: 12, color: Colors.grey)),
             ),
           );
         },

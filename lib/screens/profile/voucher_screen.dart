@@ -23,13 +23,13 @@ class _VoucherScreenState extends State<VoucherScreen> with SingleTickerProvider
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Kho Voucher'),
+        title: const Text('My Voucher'),
         bottom: TabBar(
           controller: _tabController,
           indicatorColor: Colors.white,
           tabs: const [
-            Tab(text: 'Voucher của Shop'),
-            Tab(text: 'Voucher của Shopee'),
+            Tab(text: 'Voucher Shop'),
+            Tab(text: 'Voucher Shopee'),
           ],
         ),
       ),
@@ -70,11 +70,11 @@ class _VoucherScreenState extends State<VoucherScreen> with SingleTickerProvider
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Giảm 50.000₫', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      const Text('Reduce 50.000₫', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                       const SizedBox(height: 4),
-                      const Text('Đơn tối thiểu 199.000₫', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                      const Text('Minimum order 199.000₫', style: TextStyle(color: Colors.grey, fontSize: 12)),
                       const SizedBox(height: 4),
-                      Text('HSD: 31.12.2024', style: TextStyle(color: Colors.orange.shade700, fontSize: 11)),
+                      Text('Expiry: 31.12.2024', style: TextStyle(color: Colors.orange.shade700, fontSize: 11)),
                     ],
                   ),
                 ),
@@ -85,7 +85,7 @@ class _VoucherScreenState extends State<VoucherScreen> with SingleTickerProvider
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   ),
-                  child: const Text('Dùng ngay'),
+                  child: const Text('Use now'),
                 ),
               ],
             ),

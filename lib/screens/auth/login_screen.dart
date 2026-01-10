@@ -27,7 +27,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Đăng nhập thất bại'),
+         content: const Text('Login failed'),
           backgroundColor: Colors.red.shade400,
           behavior: SnackBarBehavior.floating,
         ),
@@ -64,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   
                   // Tiêu đề
                   Text(
-                    'Đăng nhập',
+                    'Login',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
@@ -73,7 +73,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Chào mừng bạn quay trở lại',
+                    'Welcome back! Please login to your account.',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Colors.grey[600],
                     ),
@@ -103,8 +103,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       fillColor: Colors.white,
                     ),
                     validator: (v) {
-                      if (v == null || v.isEmpty) return 'Vui lòng nhập email';
-                      if (!v.contains('@')) return 'Email không hợp lệ';
+                      if (v == null || v.isEmpty) return 'Please enter your email';
+                      if (!v.contains('@')) return 'Email is invalid';
                       return null;
                     },
                   ),
@@ -115,7 +115,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: _password,
                     obscureText: _obscurePassword,
                     decoration: InputDecoration(
-                      labelText: 'Mật khẩu',
+                      labelText: 'Password',
                       prefixIcon: const Icon(Icons.lock_outlined),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -137,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       filled: true,
                       fillColor: Colors.white,
                     ),
-                    validator: (v) => v == null || v.isEmpty ? 'Vui lòng nhập mật khẩu' : null,
+                    validator: (v) => v == null || v.isEmpty ? 'Please enter your password' : null,
                   ),
                   
                   // Quên mật khẩu
@@ -148,7 +148,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         MaterialPageRoute(builder: (_) => const ResetPasswordScreen()),
                       ),
                       child: Text(
-                        'Quên mật khẩu?',
+                        'Forgot password?',
                         style: TextStyle(color: Theme.of(context).primaryColor),
                       ),
                     ),
@@ -176,7 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             )
                           : const Text(
-                              'Đăng nhập',
+                              'Login',
                               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                             ),
                     ),
@@ -190,7 +190,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
-                          'HOẶC',
+                          'OR',
                           style: TextStyle(color: Colors.grey[600], fontSize: 12),
                         ),
                       ),
@@ -204,7 +204,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Chưa có tài khoản? ',
+                        'Don\'t have an account? ',
                         style: TextStyle(color: Colors.grey[700]),
                       ),
                       TextButton(
@@ -212,7 +212,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           MaterialPageRoute(builder: (_) => const RegisterScreen()),
                         ),
                         child: Text(
-                          'Đăng ký ngay',
+                          'Sign up now',
                           style: TextStyle(
                             color: Theme.of(context).primaryColor,
                             fontWeight: FontWeight.w600,

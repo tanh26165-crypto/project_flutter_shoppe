@@ -40,7 +40,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       setState(() => _loading = false);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Lỗi: $e')),
+          SnackBar(content: Text('Error: $e')),
         );
       }
     }
@@ -63,16 +63,16 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
 
   String _getStatusText(int status) {
     switch (status) {
-      case 0: return 'Chờ thanh toán';
-      case 1: return 'Chờ xác nhận';
-      case 2: return 'Đang chuẩn bị';
-      case 3: return 'Đang giao';
-      case 4: return 'Đã hủy';
-      case 5: return 'Hoàn thành';
-      case 6: return 'Giao thất bại';
-      case 7: return 'Yêu cầu hoàn tiền';
-      case 8: return 'Đã hoàn tiền';
-      default: return 'Không xác định';
+      case 0: return 'Waiting for payment';
+      case 1: return 'Waiting for confirmation';
+      case 2: return 'Preparing';
+      case 3: return 'Shipping';
+      case 4: return 'Cancelled';
+      case 5: return 'Completed';
+      case 6: return 'Delivery failed';
+      case 7: return 'Refund requested';
+      case 8: return 'Refunded';
+      default: return 'Undefined';
     }
   }
 
@@ -80,22 +80,22 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Hủy đơn hàng'),
-        content: const Text('Bạn có chắc chắn muốn hủy đơn hàng này?'),
+        title: const Text('Cancel Order'),
+        content: const Text('Are you sure you want to cancel this order?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Không'),
+            child: const Text('No'),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               // TODO: Call API to cancel order
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Đã hủy đơn hàng')),
+                const SnackBar(content: Text('Order has been cancelled')),
               );
             },
-            child: const Text('Hủy đơn', style: TextStyle(color: Colors.red)),
+            child: const Text('Cancel Order', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -105,35 +105,35 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
   void _handlePayNow() {
     // TODO: Navigate to payment screen
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Chuyển đến thanh toán')),
+      const SnackBar(content: Text('Navigate to payment screen')),
     );
   }
 
   void _handleContactShop() {
     // TODO: Navigate to chat with shop
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Mở chat với Shop')),
+      const SnackBar(content: Text('Open chat with Shop')),
     );
   }
 
   void _handleReorder() {
     // TODO: Add items to cart
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Đã thêm sản phẩm vào giỏ hàng')),
+      const SnackBar(content: Text('Added product to cart')),
     );
   }
 
   void _handleReview() {
     // TODO: Navigate to review screen
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Mở trang đánh giá')),
+      const SnackBar(content: Text('Open review screen')),
     );
   }
 
   void _handleRefund() {
     // TODO: Navigate to refund request screen
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Yêu cầu hoàn tiền')),
+      const SnackBar(content: Text('Request refund')),
     );
   }
 
@@ -151,9 +151,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
         backgroundColor: const Color(0xFFF5F5F5),
         appBar: AppBar(
           backgroundColor: const Color(0xFFEE4D2D),
-          title: const Text('Chi tiết đơn hàng'),
+          title: const Text('Order Detail'),
         ),
-        body: const Center(child: Text('Không tìm thấy đơn hàng')),
+        body: const Center(child: Text('Order not found')),
       );
     }
 
@@ -161,7 +161,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: Text('Đơn hàng #${_order!.orderId}'),
+        title: Text('Order #${_order!.orderId}'),
         actions: [
           IconButton(
             icon: const Icon(Icons.help_outline),
@@ -263,7 +263,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                   ),
                 );
               },
-              child: const Text('Theo dõi'),
+              child: const Text('Track'),
             ),
         ],
       ),
@@ -287,15 +287,15 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
 
   String _getStatusDescription(int status) {
     switch (status) {
-      case 0: return 'Vui lòng thanh toán đơn hàng';
-      case 1: return 'Đơn hàng đang chờ Shop xác nhận';
-      case 2: return 'Shop đang chuẩn bị hàng';
-      case 3: return 'Đơn hàng đang được giao đến bạn';
-      case 4: return 'Đơn hàng đã bị hủy';
-      case 5: return 'Đơn hàng đã được giao thành công';
-      case 6: return 'Giao hàng thất bại';
-      case 7: return 'Đang xử lý yêu cầu hoàn tiền';
-      case 8: return 'Đã hoàn tiền thành công';
+      case 0: return 'Please pay for the order';
+      case 1: return 'Order is waiting for Shop confirmation';
+      case 2: return 'Shop is preparing the order';
+      case 3: return 'Order is being delivered to you';
+      case 4: return 'Order has been cancelled';
+      case 5: return 'Order has been delivered successfully';
+      case 6: return 'Delivery failed';
+      case 7: return 'Processing refund request';
+      case 8: return 'Refund completed successfully';
       default: return '';
     }
   }
@@ -311,7 +311,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             children: const [
               Icon(Icons.location_on, color: Color(0xFFEE4D2D), size: 20),
               SizedBox(width: 8),
-              Text('Địa chỉ nhận hàng', style: TextStyle(fontWeight: FontWeight.bold)),
+              Text('Delivery Address', style: TextStyle(fontWeight: FontWeight.bold)),
             ],
           ),
           const SizedBox(height: 12),
@@ -321,7 +321,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Địa chỉ: ${_order!.buyerName}', // TODO: Add actual address field
+            'Address: ${_order!.buyerName}', // TODO: Add actual address field
             style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
           ),
         ],
@@ -460,12 +460,12 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Thông tin thanh toán',
+            'Payment Information',
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
           ),
           const SizedBox(height: 12),
-          _buildPaymentRow('Tổng tiền hàng', subtotal),
-          _buildPaymentRow('Phí vận chuyển', _order!.shippingFee),
+          _buildPaymentRow('Subtotal', subtotal),
+          _buildPaymentRow('Shipping Fee', _order!.shippingFee),
           if (_order!.discounts.isNotEmpty) ...[
             const SizedBox(height: 8),
             ...(_order!.discounts.map((d) {
@@ -498,7 +498,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
-                'Tổng thanh toán',
+                'Total Payment',
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
               ),
               Text(
@@ -540,13 +540,13 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Thông tin đơn hàng',
+            'Order Information',
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
           ),
           const SizedBox(height: 12),
-          _buildInfoRow('Mã đơn hàng', _order!.orderId),
-          _buildInfoRow('Thời gian đặt hàng', _formatDate(_order!.orderDate)),
-          _buildInfoRow('Phương thức thanh toán', _order!.paymentMethod),
+          _buildInfoRow('Order ID', _order!.orderId),
+          _buildInfoRow('Order Date', _formatDate(_order!.orderDate)),
+          _buildInfoRow('Payment Method', _order!.paymentMethod),
         ],
       ),
     );
@@ -623,7 +623,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 backgroundColor: const Color(0xFFEE4D2D),
                 foregroundColor: Colors.white,
               ),
-              child: const Text('Thanh toán'),
+              child: const Text('Pay Now'),
             ),
           ),
         ]);
@@ -639,7 +639,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 foregroundColor: Colors.grey.shade700,
                 side: BorderSide(color: Colors.grey.shade300),
               ),
-              child: const Text('Liên hệ Shop'),
+              child: const Text('Contact Shop'),
             ),
           ),
           const SizedBox(width: 12),
@@ -650,7 +650,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 foregroundColor: Colors.red,
                 side: const BorderSide(color: Colors.red),
               ),
-              child: const Text('Hủy đơn'),
+              child: const Text('Cancel Order'),
             ),
           ),
         ]);
@@ -669,7 +669,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 );
               },
               icon: const Icon(Icons.local_shipping_outlined),
-              label: const Text('Theo dõi đơn hàng'),
+              label: const Text('Track Order'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFEE4D2D),
                 foregroundColor: Colors.white,
@@ -687,7 +687,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             child: ElevatedButton.icon(
               onPressed: _handleReorder,
               icon: const Icon(Icons.refresh),
-              label: const Text('Mua lại'),
+              label: const Text('Reorder'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFEE4D2D),
                 foregroundColor: Colors.white,
@@ -706,7 +706,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 foregroundColor: Colors.grey.shade700,
                 side: BorderSide(color: Colors.grey.shade300),
               ),
-              child: const Text('Mua lại'),
+              child: const Text('Reorder'),
             ),
           ),
           const SizedBox(width: 12),
@@ -718,7 +718,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                   foregroundColor: Colors.orange,
                   side: const BorderSide(color: Colors.orange),
                 ),
-                child: const Text('Hoàn tiền'),
+                child: const Text('Refund'),
               ),
             ),
             const SizedBox(width: 12),
@@ -730,7 +730,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 backgroundColor: const Color(0xFFEE4D2D),
                 foregroundColor: Colors.white,
               ),
-              child: const Text('Đánh giá'),
+              child: const Text('Review'),
             ),
           ),
         ]);
@@ -747,7 +747,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             ),
           );
         },
-        child: const Text('Xem yêu cầu hoàn tiền'),
+        child: const Text('View Refund Request'),
       ),
     ),
   );
@@ -760,8 +760,8 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
   // CASE 1: Được phép yêu cầu hoàn tiền → luôn hiển thị
   if (_order!.canRequestRefund) {
     return _refundCard(
-      title: 'Trả hàng / Hoàn tiền',
-      subtitle: 'Bạn có thể gửi yêu cầu hoàn tiền',
+      title: 'Return / Refund',
+      subtitle: 'You can submit a refund request',
       isCompleted: false,
     );
   }
@@ -785,10 +785,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       final bool isCompleted = status == 'REFUNDED';
 
       return _refundCard(
-        title: 'Trả hàng / Hoàn tiền',
+        title: 'Return / Refund',
         subtitle: isCompleted
-            ? 'Hoàn tiền thành công'
-            : 'Đang xử lý yêu cầu hoàn tiền',
+            ? 'Refund completed successfully'
+            : 'Processing refund request',
         isCompleted: isCompleted,
       );
     },
@@ -842,7 +842,7 @@ Widget _refundCard({
               ),
             );
           },
-          child: const Text('Xem chi tiết'),
+          child: const Text('View Details'),
         ),
       ],
     ),

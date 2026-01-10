@@ -16,7 +16,7 @@ class SettingsScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Cài Đặt'),
+        title: const Text('Settings'),
       ),
       body: ListView(
         children: [
@@ -27,7 +27,7 @@ class SettingsScreen extends StatelessWidget {
                 _buildSettingItem(
                   context,
                   Icons.person_outline,
-                  'Tài khoản',
+                  'Account',
                   '',
                   onTap: () => Navigator.push(
                     context,
@@ -37,7 +37,7 @@ class SettingsScreen extends StatelessWidget {
                 _buildSettingItem(
                   context,
                   Icons.security,
-                  'Bảo mật',
+                  'Security',
                   '',
                   onTap: () => Navigator.push(
                     context,
@@ -47,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
                 _buildSettingItem(
                   context,
                   Icons.notifications_outlined,
-                  'Thông báo',
+                  'Notifications',
                   '',
                   onTap: () => Navigator.push(
                     context,
@@ -57,8 +57,8 @@ class SettingsScreen extends StatelessWidget {
                 _buildSettingItem(
                   context,
                   Icons.language,
-                  'Ngôn ngữ',
-                  'Tiếng Việt',
+                  'Language',
+                  'English',
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => const LanguageScreen()),
@@ -75,7 +75,7 @@ class SettingsScreen extends StatelessWidget {
                 _buildSettingItem(
                   context,
                   Icons.privacy_tip_outlined,
-                  'Chính sách bảo mật',
+                  'Privacy Policy',
                   '',
                   onTap: () => Navigator.push(
                     context,
@@ -85,7 +85,7 @@ class SettingsScreen extends StatelessWidget {
                 _buildSettingItem(
                   context,
                   Icons.description_outlined,
-                  'Điều khoản dịch vụ',
+                  'Terms of Service',
                   '',
                   onTap: () => Navigator.push(
                     context,
@@ -95,7 +95,7 @@ class SettingsScreen extends StatelessWidget {
                 _buildSettingItem(
                   context,
                   Icons.info_outline,
-                  'Về Shopee',
+                  'About Shopee',
                   'v2.125.00',
                   onTap: () => Navigator.push(
                     context,
@@ -113,22 +113,22 @@ class SettingsScreen extends StatelessWidget {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
-                    title: const Text('Đăng xuất'),
-                    content: const Text('Bạn có chắc chắn muốn đăng xuất?'),
+                    title: const Text('Logout'),
+                    content: const Text('Are you sure you want to logout?'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
-                        child: const Text('Hủy'),
+                        child: const Text('Cancel'),
                       ),
                       TextButton(
                         onPressed: () {
                           // TODO: Logout API call
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Đã đăng xuất')),
+                            const SnackBar(content: Text('Logged out successfully')),
                           );
                         },
-                        child: const Text('Đăng xuất', style: TextStyle(color: Colors.red)),
+                        child: const Text('Logout', style: TextStyle(color: Colors.red)),
                       ),
                     ],
                   ),
@@ -140,7 +140,7 @@ class SettingsScreen extends StatelessWidget {
                 side: const BorderSide(color: Colors.red),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
-              child: const Text('Đăng xuất', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text('Logout', style: TextStyle(fontWeight: FontWeight.bold)),
             ),
           ),
         ],

@@ -39,7 +39,7 @@ class _RefundDetailScreenState extends State<RefundDetailScreen> {
       _loading = false;
       if (mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Lỗi: $e')));
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -65,17 +65,17 @@ class _RefundDetailScreenState extends State<RefundDetailScreen> {
   String _statusText(String status) {
     switch (status) {
       case 'PENDING':
-        return 'Đang chờ Shop xử lý';
+        return 'Waiting for the shop to process';
       case 'SHOP_REJECTED':
-        return 'Shop từ chối hoàn tiền';
+        return 'Shop rejected the refund';
       case 'ADMIN_PROCESSING':
-        return 'Admin đang xử lý';
+        return 'Admin is processing';
       case 'REFUNDED':
-        return 'Hoàn tiền thành công';
+        return 'Refunded successfully';
       case 'REJECTED':
-        return 'Yêu cầu bị từ chối';
+        return 'Request rejected';
       default:
-        return 'Không xác định';
+        return 'Undefined';
     }
   }
 
@@ -105,14 +105,14 @@ class _RefundDetailScreenState extends State<RefundDetailScreen> {
 
     if (_refund == null || _order == null) {
       return const Scaffold(
-        body: Center(child: Text('Không tìm thấy thông tin hoàn tiền')),
+        body: Center(child: Text('Refund information not found')),
       );
     }
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
-        title: const Text('Chi tiết hoàn tiền'),
+        title: const Text('Refund Details'),
         backgroundColor: const Color(0xFFEE4D2D),
       ),
       body: ListView(
@@ -169,18 +169,18 @@ class _RefundDetailScreenState extends State<RefundDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Quá trình xử lý',
+          const Text('Processing timeline',
               style: TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
-          _timelineItem('Gửi yêu cầu hoàn tiền', _refund!.createdAt),
+          _timelineItem('Send refund request', _refund!.createdAt),
           if (_refund!.processDate != null)
-            _timelineItem('Shop xử lý', _refund!.processDate!),
+            _timelineItem('Shop processing', _refund!.processDate!),
           if (_refund!.adminApprovedAt != null)
-            _timelineItem('Admin phê duyệt', _refund!.adminApprovedAt!),
+            _timelineItem('Admin approved', _refund!.adminApprovedAt!),
           if (_refund!.adminRejectedAt != null)
-            _timelineItem('Admin từ chối', _refund!.adminRejectedAt!),
+            _timelineItem('Admin rejected', _refund!.adminRejectedAt!),
           if (_refund!.shopRejectedAt != null)
-            _timelineItem('Shop từ chối', _refund!.shopRejectedAt!),
+            _timelineItem('Shop rejected', _refund!.shopRejectedAt!),
         ],
       ),
     );
@@ -209,13 +209,13 @@ class _RefundDetailScreenState extends State<RefundDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Thông tin hoàn tiền',
+          const Text('Refund information',
               style: TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
-          _infoRow('Số tiền hoàn', '₫${_refund!.amount!.toStringAsFixed(0)}'),
-          _infoRow('Phương thức', _refund!.refundMethod ?? '---'),
-          _infoRow('Loại hoàn tiền', _refund!.refundType ?? '---'),
-          _infoRow('Lý do', _refund!.reason),
+          _infoRow('Refund amount', '₫${_refund!.amount!.toStringAsFixed(0)}'),
+          _infoRow('Method', _refund!.refundMethod ?? '---'),
+          _infoRow('Refund type', _refund!.refundType ?? '---'),
+          _infoRow('Reason', _refund!.reason),
         ],
       ),
     );
@@ -251,7 +251,7 @@ class _RefundDetailScreenState extends State<RefundDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Bằng chứng',
+          const Text('Evidence',
               style: TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           Image.network(

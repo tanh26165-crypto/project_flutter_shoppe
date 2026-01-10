@@ -11,13 +11,13 @@ class SecurityScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Bảo mật'),
+        title: const Text('Security'),
       ),
       body: Container(
         color: Colors.white,
         child: ListTile(
           leading: const Icon(Icons.lock_outline),
-          title: const Text('Đổi mật khẩu'),
+          title: const Text('Change password'),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => _showChangePasswordDialog(context),
         ),
@@ -36,44 +36,44 @@ class SecurityScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Đổi mật khẩu'),
+        title: const Text('Change password'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _passwordField(oldCtrl, 'Mật khẩu cũ'),
+            _passwordField(oldCtrl, 'Old password'),
             const SizedBox(height: 8),
-            _passwordField(newCtrl, 'Mật khẩu mới'),
+            _passwordField(newCtrl, 'New password'),
             const SizedBox(height: 8),
-            _passwordField(confirmCtrl, 'Xác nhận mật khẩu'),
+            _passwordField(confirmCtrl, 'Confirm password'),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Hủy'),
+            child: const Text('Cancel'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFEE4D2D),
             ),
-            child: const Text('Xác nhận'),
+            child: const Text('Confirm'),
             onPressed: () async {
               final oldPwd = oldCtrl.text.trim();
               final newPwd = newCtrl.text.trim();
               final confirmPwd = confirmCtrl.text.trim();
 
               if (oldPwd.isEmpty || newPwd.isEmpty || confirmPwd.isEmpty) {
-                _showMsg(context, 'Vui lòng nhập đầy đủ thông tin');
+                _showMsg(context, 'Please enter all information');
                 return;
               }
 
               if (newPwd.length < 6) {
-                _showMsg(context, 'Mật khẩu mới phải ít nhất 6 ký tự');
+                _showMsg(context, 'New password must be at least 6 characters');
                 return;
               }
 
               if (newPwd != confirmPwd) {
-                _showMsg(context, 'Mật khẩu xác nhận không khớp');
+                _showMsg(context, 'Confirm password does not match');
                 return;
               }
 
@@ -87,7 +87,7 @@ class SecurityScreen extends StatelessWidget {
                 Navigator.pop(context);
                 _showMsg(
                   context,
-                  'Đổi mật khẩu thành công, vui lòng đăng nhập lại',
+                  'Change password successfully, please log in again',
                 );
 
                 await AuthService().logout();

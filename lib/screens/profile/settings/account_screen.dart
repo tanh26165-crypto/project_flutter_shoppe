@@ -19,7 +19,7 @@ class _AccountScreenState extends State<AccountScreen> {
 
   String _phone = '';
   String _email = '';
-  String _address = 'Chưa cập nhật';
+  String _address = 'Not updated';
 
   @override
   void initState() {
@@ -47,13 +47,13 @@ class _AccountScreenState extends State<AccountScreen> {
         _phone = user.phoneNumber ?? '';
         _email = user.email;
         _address = user.addresses?.isNotEmpty == true
-            ? 'Đã cập nhật'
-            : 'Chưa cập nhật';
+            ? 'Updated'
+            : 'Not updated';
         _loading = false;
       });
     } catch (e) {
       _loading = false;
-      _showError('Không thể tải dữ liệu');
+      _showError('Cannot load data');
     }
   }
 
@@ -83,7 +83,7 @@ class _AccountScreenState extends State<AccountScreen> {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Tài khoản'),
+        title: const Text('Account'),
       ),
       body: ListView(
         children: [
@@ -91,9 +91,9 @@ class _AccountScreenState extends State<AccountScreen> {
             color: Colors.white,
             child: Column(
               children: [
-                _buildInfoItem('Số điện thoại', _phone),
+                _buildInfoItem('Phone number', _phone),
                 _buildInfoItem('Email', _email),
-                _buildInfoItem('Địa chỉ', _address),
+                _buildInfoItem('Address', _address),
               ],
             ),
           ),
@@ -102,9 +102,9 @@ class _AccountScreenState extends State<AccountScreen> {
             color: Colors.white,
             child: Column(
               children: [
-                _buildActionItem(Icons.link, 'Liên kết tài khoản', 'Facebook, Google'),
-                _buildActionItem(Icons.credit_card, 'Phương thức thanh toán', 'Coming soon'),
-                _buildActionItem(Icons.location_on_outlined, 'Địa chỉ nhận hàng', 'Quản lý'),
+                _buildActionItem(Icons.link, 'Link account', 'Facebook, Google'),
+                _buildActionItem(Icons.credit_card, 'Payment methods', 'Coming soon'),
+                _buildActionItem(Icons.location_on_outlined, 'Delivery address', 'Manage'),
               ],
             ),
           ),
@@ -121,7 +121,7 @@ class _AccountScreenState extends State<AccountScreen> {
     return ListTile(
       title: Text(label, style: const TextStyle(color: Colors.grey)),
       trailing: Text(
-        value.isEmpty ? 'Chưa cập nhật' : value,
+        value.isEmpty ? 'Not updated' : value,
         style: const TextStyle(fontWeight: FontWeight.w500),
       ),
     );
@@ -143,23 +143,23 @@ class _AccountScreenState extends State<AccountScreen> {
   Widget _buildDeleteAccount() {
     return ListTile(
       leading: const Icon(Icons.delete_outline, color: Colors.red),
-      title: const Text('Xóa tài khoản', style: TextStyle(color: Colors.red)),
+      title: const Text('Delete account', style: TextStyle(color: Colors.red)),
       onTap: () async {
         final confirm = await showDialog<bool>(
           context: context,
           builder: (_) => AlertDialog(
-            title: const Text('Xóa tài khoản'),
+            title: const Text('Delete account'),
             content: const Text(
-              'Bạn có chắc chắn muốn xóa tài khoản? Hành động này không thể hoàn tác.',
+              'Are you sure you want to delete your account? This action cannot be undone.',
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Hủy'),
+                child: const Text('Cancel'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(context, true),
-                child: const Text('Xóa', style: TextStyle(color: Colors.red)),
+                child: const Text('Delete', style: TextStyle(color: Colors.red)),
               ),
             ],
           ),

@@ -89,20 +89,20 @@ class _PaymentWebViewState extends State<PaymentWebView> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Lỗi kết nối'),
+        title: Text('Connection error'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Không thể kết nối đến trang thanh toán:'),
+            Text('Cannot connect to payment page:'),
             SizedBox(height: 8),
             Text(
               message,
               style: TextStyle(color: Colors.red, fontSize: 12),
             ),
             SizedBox(height: 16),
-            Text('Vui lòng kiểm tra:'),
-            Text('• Kết nối internet'),
+            Text('Please check:'),
+            Text('• Internet connection'),
             Text('• VPN/Proxy'),
             Text('• DNS settings'),
           ],
@@ -113,7 +113,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
               Navigator.of(context).pop(); // Close dialog
               Navigator.of(context).pop(); // Close webview
             },
-            child: Text('Đóng'),
+            child: Text('Close'),
           ),
           TextButton(
             onPressed: () {
@@ -121,7 +121,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
               // Retry loading
               _controller.loadRequest(Uri.parse(widget.url));
             },
-            child: Text('Thử lại'),
+            child: Text('Retry'),
           ),
         ],
       ),
@@ -132,7 +132,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Thanh toán VNPay'),
+        title: Text('VNPay Payment'),
         leading: IconButton(
           icon: Icon(Icons.close),
           onPressed: () => _showCancelDialog(),
@@ -148,7 +148,7 @@ class _PaymentWebViewState extends State<PaymentWebView> {
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text('Đang tải trang thanh toán...'),
+                  Text('Loading payment page...'),
                 ],
               ),
             ),
@@ -161,19 +161,19 @@ class _PaymentWebViewState extends State<PaymentWebView> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Hủy thanh toán?'),
-        content: Text('Bạn có chắc muốn hủy giao dịch này?'),
+        title: Text('Cancel payment?'),
+        content: Text('Are you sure you want to cancel this transaction?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Không'),
+            child: Text('No'),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               Navigator.pop(context, {'cancelled': true});
             },
-            child: Text('Hủy', style: TextStyle(color: Colors.red)),
+            child: Text('Cancel', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),

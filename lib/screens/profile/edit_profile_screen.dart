@@ -55,7 +55,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   // ================= UPDATE PROFILE =================
   Future<void> _updateProfile() async {
     if (_nameController.text.trim().isEmpty) {
-      _showError('Tên không được để trống');
+      _showError('Please enter your name');
       return;
     }
 
@@ -69,7 +69,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Cập nhật thành công')),
+        const SnackBar(content: Text('Update successful ')),
       );
 
       Navigator.pop(context, true); // báo màn trước reload
@@ -103,7 +103,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Cập nhật avatar thành công')),
+        const SnackBar(content: Text('Update avatar successful')),
       );
     } catch (e) {
       if (!mounted) return;
@@ -134,7 +134,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Chỉnh Sửa Hồ Sơ'),
+        title: const Text('Edit Profile'),
         actions: [
           TextButton(
             onPressed: _saving ? null : _updateProfile,
@@ -216,9 +216,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       color: Colors.white,
       child: Column(
         children: [
-          _buildTextField('Tên', _nameController),
+          _buildTextField('Name', _nameController),
           _buildTextField(
-            'Số điện thoại',
+            'Phone number',
             _phoneController,
             keyboardType: TextInputType.phone,
           ),
@@ -249,7 +249,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           textAlign: TextAlign.end,
           decoration: const InputDecoration(
             border: InputBorder.none,
-            hintText: 'Nhập...',
+            hintText: 'Enter...',
           ),
         ),
       ),

@@ -30,7 +30,7 @@ class _ChatScreen extends State<ChatScreen> {
                 child: Text('S${index + 1}'),
               ),
               title: Text('Shop ${index + 1}'),
-              subtitle: const Text('Tin nhắn cuối cùng...'),
+              subtitle: const Text('Last message...'),
               trailing: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

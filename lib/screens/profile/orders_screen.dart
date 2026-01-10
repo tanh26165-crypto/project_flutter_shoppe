@@ -159,17 +159,17 @@ class _OrdersScreenState extends State<OrdersScreen>
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Hủy đơn hàng'),
+        title: const Text('Cancel order'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Bạn có chắc chắn muốn hủy đơn hàng này?'),
+            const Text('Are you sure you want to cancel this order?'),
             const SizedBox(height: 16),
             TextField(
               controller: reasonController,
               decoration: const InputDecoration(
-                labelText: 'Lý do hủy đơn',
-                hintText: 'Nhập lý do',
+                labelText: 'Reason for cancellation',
+                hintText: 'Enter reason',
                 border: OutlineInputBorder(),
               ),
               maxLines: 2, // Cho phép nhập tối đa 2 dòng
@@ -179,7 +179,7 @@ class _OrdersScreenState extends State<OrdersScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Không'),
+            child: const Text('No'),
           ),
           TextButton(
             onPressed: () async {
@@ -187,7 +187,7 @@ class _OrdersScreenState extends State<OrdersScreen>
 
               // Kiểm tra người dùng đã nhập lý do chưa
               if (reason.isEmpty) {
-                _showErrorDialog('Vui lòng nhập lý do hủy đơn');
+                _showErrorDialog('Please enter the reason for canceling the order');
                 return;
               }
 
@@ -198,16 +198,16 @@ class _OrdersScreenState extends State<OrdersScreen>
               ); // Gửi lý do cùng request
 
               if (result['success'] != true) {
-                _showErrorDialog(result['message'] ?? 'Lỗi hủy đơn hàng');
+                _showErrorDialog(result['message'] ?? 'Order cancellation error');
                 return;
               }
 
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Đã hủy đơn hàng #$orderId')),
+                SnackBar(content: Text('Order has been canceled #$orderId')),
               );
               _reload(); // Tải lại danh sách đơn hàng
             },
-            child: const Text('Hủy đơn', style: TextStyle(color: Colors.red)),
+            child: const Text('Cancel order', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -218,7 +218,7 @@ class _OrdersScreenState extends State<OrdersScreen>
     // TODO: Navigate to chat with shop
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Mở chat với Shop')));
+    ).showSnackBar(const SnackBar(content: Text('Open chat with the shop')));
   }
 
   void _handleTrackOrder(String orderId) {
@@ -241,8 +241,8 @@ class _OrdersScreenState extends State<OrdersScreen>
       // 2️⃣ TẤT CẢ đều hết hàng
       if (addedItems.isEmpty && outOfStockItems.isNotEmpty) {
         _showInfoDialog(
-          title: 'Không thể mua lại',
-          content: 'Tất cả sản phẩm trong đơn này đã hết hàng.',
+          title: 'Cannot repurchase',
+          content: 'All the products in this order are out of stock.',
         );
         return;
       }
@@ -258,11 +258,11 @@ class _OrdersScreenState extends State<OrdersScreen>
 
       // 4️⃣ Fallback
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(res['message'] ?? 'Không thể mua lại')),
+        SnackBar(content: Text(res['message'] ?? 'Cannot repurchase')),
       );
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Có lỗi xảy ra, vui lòng thử lại')),
+        const SnackBar(content: Text('There was an error, please try again')),
       );
     }
   }
@@ -275,14 +275,14 @@ class _OrdersScreenState extends State<OrdersScreen>
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Mua lại'),
+          title: const Text('Reorder'),
           content: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (addedItems.isNotEmpty) ...[
                   const Text(
-                    '✔ Sản phẩm đã thêm:',
+                    '✔ Products added:',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   ...addedItems.map((e) => Text('- ${e['productName'] ?? ''}')),
@@ -290,7 +290,7 @@ class _OrdersScreenState extends State<OrdersScreen>
                 ],
                 if (outOfStockItems.isNotEmpty) ...[
                   const Text(
-                    '✖ Sản phẩm hết hàng:',
+                    '✖ Products out of stock:',
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   ...outOfStockItems.map(
@@ -303,7 +303,7 @@ class _OrdersScreenState extends State<OrdersScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Đóng'),
+              child: const Text('Close'),
             ),
             ElevatedButton(
               onPressed: () {
@@ -313,7 +313,7 @@ class _OrdersScreenState extends State<OrdersScreen>
                   rootNavigator: true,
                 ).push(MaterialPageRoute(builder: (_) => const CartScreen()));
               },
-              child: const Text('Xem giỏ hàng'),
+              child: const Text('View cart'),
             ),
           ],
         );
@@ -331,7 +331,7 @@ class _OrdersScreenState extends State<OrdersScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Đóng'),
+              child: const Text('Close'),
             ),
           ],
         );
@@ -358,9 +358,9 @@ class _OrdersScreenState extends State<OrdersScreen>
         ),
       );
     } catch (e) {
-      print('Lỗi khi xử lý refund: $e');
+      print('Error processing refund: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Không thể lấy thông tin đơn hàng')),
+        const SnackBar(content: Text('Cannot get order information')),
       );
     }
   }
@@ -369,7 +369,7 @@ class _OrdersScreenState extends State<OrdersScreen>
     // TODO: Navigate to review screen
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('Đánh giá đơn hàng #$orderId')));
+    ).showSnackBar(SnackBar(content: Text('Review order #$orderId')));
   }
 
   void _showPaymentUrlDialog(String url) {
@@ -428,9 +428,9 @@ class _OrdersScreenState extends State<OrdersScreen>
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: Text('Đang chờ thanh toán'),
+        title: Text('Waiting for payment'),
         content: Text(
-          'Vui lòng hoàn tất thanh toán trên trang VNPay.\n\nSau khi thanh toán xong, bạn sẽ được chuyển về ứng dụng.',
+          'Please complete the payment on the VNPay page.\n\nAfter payment is completed, you will be redirected back to the app.',
         ),
         actions: [
           TextButton(
@@ -438,7 +438,7 @@ class _OrdersScreenState extends State<OrdersScreen>
               Navigator.of(context).pop(); // Close dialog
               Navigator.of(context).pop(); // Back to previous screen
             },
-            child: Text('Đóng'),
+            child: Text('Close'),
           ),
         ],
       ),
@@ -449,8 +449,8 @@ class _OrdersScreenState extends State<OrdersScreen>
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Đặt hàng thành công'),
-        content: Text('Mã đơn hàng: $orderId'),
+        title: const Text('Order placed successfully'),
+        content: Text('Order ID: $orderId'),
         actions: [
           TextButton(
             onPressed: () {
@@ -468,7 +468,7 @@ class _OrdersScreenState extends State<OrdersScreen>
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Lỗi'),
+        title: const Text('Error'),
         content: Text(message),
         actions: [
           TextButton(
@@ -510,17 +510,17 @@ class _OrdersScreenState extends State<OrdersScreen>
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Đơn Mua'),
+        title: const Text('Orders'),
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
           indicatorColor: Colors.white,
           tabs: const [
-            Tab(text: 'Tất cả'),
-            Tab(text: 'Chờ thanh toán'),
-            Tab(text: 'Chờ lấy hàng'),
-            Tab(text: 'Đang giao'),
-            Tab(text: 'Đã giao'),
+            Tab(text: 'All'),
+            Tab(text: 'Waiting for payment'),
+            Tab(text: 'Waiting for pickup'),
+            Tab(text: 'In delivery'),
+            Tab(text: 'Delivered'),
           ],
         ),
       ),
@@ -553,7 +553,7 @@ class _OrdersScreenState extends State<OrdersScreen>
             ),
             const SizedBox(height: 16),
             Text(
-              'Chưa có đơn hàng',
+              'No orders yet',
               style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
             ),
           ],
@@ -682,7 +682,7 @@ class _OrdersScreenState extends State<OrdersScreen>
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        '$itemCount sản phẩm',
+                        '$itemCount products',
                         style: TextStyle(
                           fontSize: 13,
                           color: Colors.grey.shade600,
@@ -695,7 +695,7 @@ class _OrdersScreenState extends State<OrdersScreen>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Thành tiền:', style: TextStyle(fontSize: 13)),
+                      const Text('Total:', style: TextStyle(fontSize: 13)),
                       Text(
                         '₫${order['totalAmount']}',
                         style: const TextStyle(
@@ -769,13 +769,13 @@ class _OrdersScreenState extends State<OrdersScreen>
       case 0: // UNPAID
         buttons.addAll([
           _buildSecondaryButton(
-            'Hủy đơn',
+            'Cancel order',
             Icons.close,
             () => _handleCancelOrder(orderId),
           ),
           const SizedBox(width: 8),
           _buildPrimaryButton(
-            'Thanh toán ngay',
+            'Pay now',
             Icons.payment,
             () => _handlePayNow(orderId),
           ),
@@ -785,7 +785,7 @@ class _OrdersScreenState extends State<OrdersScreen>
       case 1: // PENDING
         buttons.addAll([
           _buildSecondaryButton(
-            'Hủy đơn',
+            'Cancel order',
             Icons.close,
             () => _handleCancelOrder(orderId),
           ),
@@ -795,13 +795,13 @@ class _OrdersScreenState extends State<OrdersScreen>
       case 2: // PREPARING
         buttons.addAll([
           _buildSecondaryButton(
-            'Liên hệ Shop',
+            'Contact Shop',
             Icons.chat_bubble_outline,
             () => _handleContactShop(orderId),
           ),
           const SizedBox(width: 8),
           _buildSecondaryButton(
-            'Hủy đơn',
+            'Cancel order',
             Icons.close,
             () => _handleCancelOrder(orderId),
           ),
@@ -811,7 +811,7 @@ class _OrdersScreenState extends State<OrdersScreen>
       case 3: // SHIPPING
         buttons.add(
           _buildPrimaryButton(
-            'Theo dõi đơn hàng',
+            'Track order',
             Icons.local_shipping_outlined,
             () => _handleTrackOrder(orderId),
           ),
@@ -821,7 +821,7 @@ class _OrdersScreenState extends State<OrdersScreen>
       case 4: // CANCELLED
         buttons.add(
           _buildSecondaryButton(
-            'Mua lại',
+            'Reorder',
             Icons.refresh,
             () => _handleReorder(orderId),
           ),
@@ -831,21 +831,21 @@ class _OrdersScreenState extends State<OrdersScreen>
       case 5: // COMPLETED
         buttons.addAll([
           _buildSecondaryButton(
-            'Mua lại',
+            'Reorder',
             Icons.refresh,
             () => _handleReorder(orderId),
           ),
           const SizedBox(width: 8),
           if (canRequestRefund) ...[
             _buildSecondaryButton(
-              'Hoàn tiền',
+              'Refund',
               Icons.cached,
               () => _handleRefund(orderId),
             ),
             const SizedBox(width: 8),
           ],
           _buildPrimaryButton(
-            'Đánh giá',
+            'Review',
             Icons.star_outline,
             () => _handleReview(orderId, variantId),
           ),
@@ -855,7 +855,7 @@ class _OrdersScreenState extends State<OrdersScreen>
       case 6: // DELIVERY_FAILED
         buttons.add(
           _buildSecondaryButton(
-            'Mua lại',
+            'Reorder',
             Icons.refresh,
             () => _handleReorder(orderId),
           ),
@@ -865,7 +865,7 @@ class _OrdersScreenState extends State<OrdersScreen>
       case 7: // REFUND_REQUEST
         buttons.add(
           _buildSecondaryButton(
-            'Theo dõi đơn hàng',
+            'Track order',
             Icons.local_shipping_outlined,
             () => _handleTrackOrder(orderId),
           ),
@@ -875,7 +875,7 @@ class _OrdersScreenState extends State<OrdersScreen>
       case 8: // REFUNDED
         buttons.add(
           _buildSecondaryButton(
-            'Mua lại',
+            'Reorder',
             Icons.refresh,
             () => _handleReorder(orderId),
           ),

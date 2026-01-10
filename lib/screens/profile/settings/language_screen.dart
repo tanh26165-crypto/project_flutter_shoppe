@@ -25,7 +25,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Ngôn ngữ'),
+        title: const Text('Language'),
       ),
       body: Container(
         color: Colors.white,
@@ -45,7 +45,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 setState(() => _selectedLanguage = lang['code']!);
                 // TODO: Call API to change language
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Đã chuyển sang ${lang['name']}')),
+                  SnackBar(content: Text('Switched to ${lang['name']}')),
                 );
               },
             );

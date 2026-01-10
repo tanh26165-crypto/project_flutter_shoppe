@@ -108,7 +108,7 @@ class _CartScreenState extends State<CartScreen> {
         item.quantity = newQty;
       });
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Lỗi cập nhật: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Update error: $e')));
     }
   }
 
@@ -211,7 +211,7 @@ class _CartScreenState extends State<CartScreen> {
       if (logged == true) {
         _loadCart();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Đăng nhập thành công. Vui lòng nhấn Thanh toán lại."))
+          const SnackBar(content: Text("Login successful. Please press Checkout again."))
         );
       }
       return;
@@ -220,7 +220,7 @@ class _CartScreenState extends State<CartScreen> {
     final uid = await auth.userId;
     if (uid == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Lỗi: Không tìm thấy userId"))
+        const SnackBar(content: Text("Error: Could not find userId"))
       );
       return;
     }
@@ -240,7 +240,7 @@ class _CartScreenState extends State<CartScreen> {
 
     if (selectedCartItems.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Vui lòng chọn sản phẩm để thanh toán"))
+        const SnackBar(content: Text("Please select products to checkout"))
       );
       return;
     }
@@ -295,13 +295,13 @@ class _CartScreenState extends State<CartScreen> {
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("Lỗi: ${validateResult['message'] ?? 'Không thể xác thực giỏ hàng'}")),
+            SnackBar(content: Text("Error: ${validateResult['message'] ?? 'Cannot validate cart'}")),
           );
         }
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Lỗi: $e")));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Error: $e")));
       }
     }
   }
@@ -319,7 +319,7 @@ class _CartScreenState extends State<CartScreen> {
           shopSelected.clear();
           _loadCart();
         } catch (e) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Lỗi xóa: $e')));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Delete error: $e')));
         }
       }
     } else {
@@ -351,7 +351,7 @@ class _CartScreenState extends State<CartScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('Tổng tiền hàng:', style: TextStyle(fontSize: 13)),
+              const Text('Total:', style: TextStyle(fontSize: 13)),
               Text('₫${subtotal.toStringAsFixed(0)}', style: const TextStyle(fontSize: 13)),
             ],
           ),
@@ -386,7 +386,7 @@ class _CartScreenState extends State<CartScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
-                'Tổng thanh toán:',
+                'Total payment:',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
               Text(
@@ -447,7 +447,7 @@ class _CartScreenState extends State<CartScreen> {
                       ),
                   ] else
                     const Text(
-                      'Chọn hoặc nhập mã khuyến mãi',
+                      'Select or enter discount code',
                       style: TextStyle(fontSize: 13, color: Colors.grey),
                     ),
                 ],
@@ -495,7 +495,7 @@ class _CartScreenState extends State<CartScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
-                        'Chọn Voucher',
+                        'Select Voucher',
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       IconButton(
@@ -588,14 +588,14 @@ class _CartScreenState extends State<CartScreen> {
                                               ),
                                               const SizedBox(height: 4),
                                               Text(
-                                                'Giảm ${c.discountType == "PERCENT" ? "${c.discountValue}%" : "₫${c.discountValue}"}',
+                                                'Reduce ${c.discountType == "PERCENT" ? "${c.discountValue}%" : "₫${c.discountValue}"}',
                                                 style: TextStyle(
                                                   fontSize: 13,
                                                   color: Colors.grey.shade700,
                                                 ),
                                               ),
                                               Text(
-                                                'Đơn tối thiểu: ₫${c.minOrderAmount ?? 0}',
+                                                'Minimum order: ₫${c.minOrderAmount ?? 0}',
                                                 style: TextStyle(
                                                   fontSize: 11,
                                                   color: Colors.grey.shade600,
@@ -612,7 +612,7 @@ class _CartScreenState extends State<CartScreen> {
                                           )
                                         else if (!isEligible)
                                           Text(
-                                            'Không đủ điều kiện',
+                                            'Not eligible',
                                             style: TextStyle(
                                               fontSize: 11,
                                               color: Colors.grey.shade600,
@@ -713,14 +713,14 @@ class _CartScreenState extends State<CartScreen> {
                                               ),
                                               const SizedBox(height: 4),
                                               Text(
-                                                'Giảm ${c.discountType == "PERCENT" ? "${c.discountValue}%" : "₫${c.discountValue}"}',
+                                                'Reduce ${c.discountType == "PERCENT" ? "${c.discountValue}%" : "₫${c.discountValue}"}',
                                                 style: TextStyle(
                                                   fontSize: 13,
                                                   color: Colors.grey.shade700,
                                                 ),
                                               ),
                                               Text(
-                                                'Đơn tối thiểu: ₫${c.minOrderAmount ?? 0}',
+                                                'Minimum order: ₫${c.minOrderAmount ?? 0}',
                                                 style: TextStyle(
                                                   fontSize: 11,
                                                   color: Colors.grey.shade600,
@@ -737,7 +737,7 @@ class _CartScreenState extends State<CartScreen> {
                                           )
                                         else if (!isEligible)
                                           Text(
-                                            'Không đủ điều kiện',
+                                            'Not eligible',
                                             style: TextStyle(
                                               fontSize: 11,
                                               color: Colors.grey.shade600,
@@ -766,7 +766,7 @@ class _CartScreenState extends State<CartScreen> {
                         ),
                       ),
                       child: const Text(
-                        'Xác nhận',
+                        'Confirm',
                         style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                       ),
                     ),
@@ -787,7 +787,7 @@ class _CartScreenState extends State<CartScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
         foregroundColor: Colors.white,
-        title: const Text("Giỏ hàng", style: TextStyle(fontWeight: FontWeight.w600)),
+        title: const Text("Cart", style: TextStyle(fontWeight: FontWeight.w600)),
         elevation: 0,
       ),
       body: FutureBuilder<List<CartItemView>>(
@@ -799,7 +799,7 @@ class _CartScreenState extends State<CartScreen> {
             );
           }
           if (snap.hasError) {
-            return Center(child: Text('Lỗi: ${snap.error}'));
+            return Center(child: Text('Error: ${snap.error}'));
           }
           
           final items = snap.data ?? [];
@@ -812,12 +812,12 @@ class _CartScreenState extends State<CartScreen> {
                   Icon(Icons.shopping_cart_outlined, size: 100, color: Colors.grey.shade300),
                   const SizedBox(height: 16),
                   Text(
-                    'Giỏ hàng trống',
+                    'Cart is empty',
                     style: TextStyle(fontSize: 18, color: Colors.grey.shade600, fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Hãy thêm sản phẩm vào giỏ hàng nhé!',
+                    'Please add items to your cart!',
                     style: TextStyle(fontSize: 14, color: Colors.grey.shade500),
                   ),
                   const SizedBox(height: 20),
@@ -832,7 +832,7 @@ class _CartScreenState extends State<CartScreen> {
                       ),
                     ),
                     child: const Text(
-                      'Mua sắm ngay',
+                      'Shop now',
                       style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                     ),
                   ),
@@ -1131,7 +1131,7 @@ class _CartScreenState extends State<CartScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const Text(
-                                "Tổng thanh toán:",
+                                "Total payment:",
                                 style: TextStyle(fontSize: 13, color: Colors.black87),
                               ),
                               const SizedBox(height: 2),
@@ -1159,7 +1159,7 @@ class _CartScreenState extends State<CartScreen> {
                             elevation: 0,
                           ),
                           child: const Text(
-                            "Mua hàng",
+                            "Buy now",
                             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                           ),
                         ),

@@ -42,17 +42,17 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   }
 
   String _getStatusText(int? status) {
-    if (status == null) return 'Đang xử lý';
+    if (status == null) return 'Processing';
     switch (status) {
-      case 0: return 'Chưa gán shipper';
-      case 1: return 'Đã gán shipper';
-      case 2: return 'Đang lấy hàng';
-      case 3: return 'Đã lấy hàng';
-      case 4: return 'Đang giao';
-      case 5: return 'Giao thành công';
-      case 6: return 'Giao thất bại';
-      case 7: return 'Đã hủy';
-      default: return 'Không xác định';
+      case 0: return 'Shipper not assigned yet';
+      case 1: return 'Shipper assigned';
+      case 2: return 'Picking up';
+      case 3: return 'Picked up';
+      case 4: return 'Delivering';
+      case 5: return 'Delivered successfully';
+      case 6: return 'Delivery failed';
+      case 7: return 'Cancelled';
+      default: return 'Undefined';
     }
   }
 
@@ -85,9 +85,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         backgroundColor: const Color(0xFFF5F5F5),
         appBar: AppBar(
           backgroundColor: const Color(0xFFEE4D2D),
-          title: const Text('Theo dõi đơn hàng'),
+          title: const Text('Track Order'),
         ),
-        body: const Center(child: Text('Không tìm thấy thông tin vận chuyển')),
+        body: const Center(child: Text('No shipping information found')),
       );
     }
 
@@ -102,14 +102,14 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             (_data!['historyShipment']).map((x) => HistoryShipment.fromJson(x)))
         : [];
 
-    final statusText = _data!['statusText'] ?? 'Đang xử lý';
+    final statusText = _data!['statusText'] ?? 'Processing';
     final address = _data!['address'];
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         backgroundColor: const Color(0xFFEE4D2D),
-        title: const Text('Theo dõi đơn hàng'),
+        title: const Text('Track Order'),
         elevation: 0,
       ),
       body: ListView(
@@ -140,11 +140,11 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     
     String? estimatedInfo;
     if (status == 4 && deliveredAt == null) {
-      estimatedInfo = 'Đang giao hàng';
+      estimatedInfo = 'Delivering';
     } else if (status == 2 && pickedAt == null) {
-      estimatedInfo = 'Đang lấy hàng';
+      estimatedInfo = 'Picking up';
     } else if (deliveredAt != null) {
-      estimatedInfo = 'Đã giao: ${_formatDateTime(deliveredAt)}';
+      estimatedInfo = 'Delivered: ${_formatDateTime(deliveredAt)}';
     }
 
     return Container(
@@ -236,7 +236,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               Icon(Icons.location_on, color: Color(0xFFEE4D2D), size: 20),
               SizedBox(width: 8),
               Text(
-                'Địa chỉ nhận hàng',
+                'Delivery Address',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
               ),
             ],
@@ -284,7 +284,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Mã vận đơn',
+                      'Tracking number',
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.grey,
@@ -306,7 +306,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: shipmentId));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Đã sao chép mã vận đơn')),
+                    const SnackBar(content: Text('Copied tracking number')),
                   );
                 },
               ),
@@ -354,7 +354,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   children: [
                     Icon(Icons.local_atm, size: 20, color: Colors.grey.shade600),
                     const SizedBox(width: 12),
-                    const Text('Phí vận chuyển'),
+                    const Text('Shipping fee'),
                   ],
                 ),
                 Text(
@@ -384,7 +384,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'Tài xế giao hàng',
+                        'Delivery Driver',
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.grey,
@@ -438,7 +438,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               Icon(Icons.info_outline, size: 64, color: Colors.grey.shade400),
               const SizedBox(height: 16),
               Text(
-                'Chưa có lịch sử vận chuyển',
+                'No shipping history yet',
                 style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
               ),
             ],
@@ -456,7 +456,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           const Padding(
             padding: EdgeInsets.only(bottom: 16),
             child: Text(
-              'Lịch sử vận chuyển',
+              'Shipping History',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
@@ -538,7 +538,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    item.description ?? 'Không có mô tả',
+                    item.description ?? 'No description',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: isFirst ? FontWeight.bold : FontWeight.normal,
@@ -563,7 +563,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   }
 
   String _formatDateTime(DateTime? dateTime) {
-    if (dateTime == null) return 'Không rõ thời gian';
+    if (dateTime == null) return 'No time information';
     
     final now = DateTime.now();
     final diff = now.difference(dateTime);
@@ -571,15 +571,15 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     if (diff.inDays == 0) {
       if (diff.inHours == 0) {
         if (diff.inMinutes == 0) {
-          return 'Vừa xong';
+          return 'Just now';
         }
-        return '${diff.inMinutes} phút trước';
+        return '${diff.inMinutes} minutes ago';
       }
-      return '${diff.inHours} giờ trước';
+      return '${diff.inHours} hours ago';
     } else if (diff.inDays == 1) {
-      return 'Hôm qua ${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}';
+      return 'Yesterday ${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}';
     } else if (diff.inDays < 7) {
-      return '${diff.inDays} ngày trước';
+      return '${diff.inDays} days ago';
     }
     
     return '${dateTime.day.toString().padLeft(2, '0')}/${dateTime.month.toString().padLeft(2, '0')}/${dateTime.year} ${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}';

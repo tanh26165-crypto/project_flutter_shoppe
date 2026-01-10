@@ -38,7 +38,7 @@ class _AddressManagementWidgetState extends State<AddressManagementWidget> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  'Địa chỉ của tôi',
+                  'My address',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
                 IconButton(
@@ -107,7 +107,7 @@ class _AddressManagementWidgetState extends State<AddressManagementWidget> {
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: const Text(
-                                        'Mặc định',
+                                        'Default',
                                         style: TextStyle(color: Colors.white, fontSize: 11),
                                       ),
                                     ),
@@ -163,7 +163,7 @@ class _AddressManagementWidgetState extends State<AddressManagementWidget> {
                   _showAddEditAddressDialog(null);
                 },
                 icon: const Icon(Icons.add),
-                label: const Text('Thêm địa chỉ mới'),
+                label: const Text('Add new address'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFEE4D2D),
                   foregroundColor: Colors.white,
@@ -203,7 +203,7 @@ class _AddressManagementWidgetState extends State<AddressManagementWidget> {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: _showAddressSelection,
-      child: const Text('Chọn địa chỉ'),
+      child: const Text('Select address'),
     );
   }
 }
